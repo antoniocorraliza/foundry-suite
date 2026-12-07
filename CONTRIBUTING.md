@@ -45,13 +45,23 @@ This applies to `tools/` and the configuration, where a comment is a fragment th
 // The rules are described in tools/packages/README.md
 ```
 
+No semicolon in a JSDoc, anywhere, or in a comment of `tools/`, `.github/`, `contract-tests/` and the configuration: write two sentences, or join them with a comma. Code inside backticks and the `@example` line keep theirs, and so does the code itself.
+
+```ts
+// Yes
+/** Format of the text, `'iso'` by default. */
+
+// No
+/** Format of the text; `'iso'` by default. */
+```
+
 In the libraries (`projects/`, spec files included) there are no comments other than JSDoc. The reason for a decision that the code does not show is protected by a test that fails if someone changes it, and it is explained in the pull request. Templates and style sheets have no comments either. Only these are allowed, because they are not explanations:
 
 - the class section markers (`// ACTIONS`...);
 - `/* @__PURE__ */`;
 - `// eslint-disable-next-line` and `// @ts-expect-error`, only when they are needed, with the reason in the directive itself: `// eslint-disable-next-line no-console -- the warning is the output`, `// @ts-expect-error the second argument is missing on purpose`.
 
-Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript, JavaScript, JSON and YAML (directives, section markers, `/* @__PURE__ */`, JSDoc and the versions of pinned actions do not count); whether it names a trap, the review. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
+Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript, JavaScript, JSON and YAML (directives, section markers, `/* @__PURE__ */`, JSDoc and the versions of pinned actions do not count); whether it names a trap, the review. `tools/lint/check-text.ts` also rejects a semicolon outside backticks and the `@example` line, in any JSDoc and in those comments. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
 
 ### 2b. JSDoc of the public API
 

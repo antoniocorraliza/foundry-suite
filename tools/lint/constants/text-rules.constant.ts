@@ -13,7 +13,7 @@ const FILLER_PHRASES: string = 'note that|under the hood|out of the box|it is wo
 export const TEXT_RULES: ReadonlyArray<TextRule> = [
   {
     name: 'typographic character',
-    // Arrows, ellipsis, middle dot, multiplication sign, check marks, dashes, curly quotes, box drawing; the private prefix inside a name
+    // Arrows, ellipsis, middle dot, multiplication sign, check marks, dashes, curly quotes, box drawing, and the private prefix inside a name
     pattern:
       /[\u2190-\u21ff\u2026\u00b7\u00d7\u2713-\u2718\u2013\u2014\u2018\u2019\u201c\u201d\u2500-\u257f]|(?<=[\p{L}\p{N}_$])\u0275|\u0275(?![\p{L}\p{N}_$])/u,
     isAllowedInTestData: true,

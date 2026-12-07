@@ -234,7 +234,7 @@ jobs:
       - name: Compile against Utils with TypeScript 5.5, 6.0 and 7
         run: npm run test:typescript
 
-  # Required check of main: renamed only together with the ruleset; new jobs join through needs
+  # Required check of main: renamed only together with the ruleset, and new jobs join through needs
   result:
     name: Full level
     needs: [gate, unit-node, unit-exhaustive, unit-browsers, smoke-node-26, smoke-consumers, contract-tests]

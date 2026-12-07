@@ -6,8 +6,8 @@ export interface FoundryNumberFormatOptions {
   readonly minimumFractionDigits?: number;
   /** Most decimal digits to write. */
   readonly maximumFractionDigits?: number;
-  /** When to write group separators; `'locale'` by default, as the language does. */
+  /** When to write group separators, `'locale'` by default, as the language does. */
   readonly grouping?: 'locale' | 'always' | 'never';
-  /** Text returned for `null`, `undefined`, `NaN` and infinities; `''` by default. */
+  /** Text returned for `null`, `undefined`, `NaN` and infinities, `''` by default. */
   readonly fallback?: string;
 }

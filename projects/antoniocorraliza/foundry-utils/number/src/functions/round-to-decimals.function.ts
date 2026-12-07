@@ -10,7 +10,7 @@ function readScaledInteger(integer: bigint, decimals: number): number {
 }
 
 /**
- * Rounds a number as it is written in decimal, not its binary value; ties go away from zero unless `mode` says otherwise.
+ * Rounds a number as it is written in decimal, not its binary value. Ties go away from zero unless `mode` says otherwise.
  * @throws {RangeError} When `decimals` is not an integer from 0 to 20.
  * @throws {TypeError} When the value is not a number, or the options are not valid.
  */

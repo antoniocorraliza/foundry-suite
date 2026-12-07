@@ -33,3 +33,5 @@ export const TEMPLATE_JSDOC_VERBS: ReadonlyArray<string> = [
   'Sets',
   'Stores',
 ];
+export const INLINE_CODE: RegExp = /`[^`\n]*`/g;
+export const EXAMPLE_TAG_LINE: RegExp = /@example.*$/gm;
