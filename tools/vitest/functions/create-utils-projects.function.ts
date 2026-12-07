@@ -65,7 +65,6 @@ export function createUtilsProjects(environment: TestEnvironment): Array<TestPro
       exclude: [
         // Exhaustive walks prove nothing new about an engine
         EXHAUSTIVE_SPECS,
-        // The Node-only specs read data that each engine updates
         NODE_ONLY_SPECS,
         ...otherEnvironmentSpecs,
       ],
