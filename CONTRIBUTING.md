@@ -35,7 +35,7 @@ This applies to `tools/` and the configuration:
 
 ```ts
 // Yes
-// ng-packagr 21 adds tslib to dependencies even when nothing imports it.
+// ng-packagr adds tslib to dependencies even when nothing imports it.
 
 // No
 // TestBed on Node (jsdom) without zone.js.
@@ -136,7 +136,7 @@ The code of the libraries (`projects/`, spec files aside) only takes ASCII chara
 
 ```yaml
 # Yes
-name: Unit - Angular 21 - Node 22
+name: Unit - Node 24 - browsers
 ```
 
 Checked by: `tools/lint/check-text.ts`; in the code of the libraries, any character that is not plain ASCII.

@@ -5,13 +5,13 @@ const NOT_ASCII: string = 'character that is not plain ASCII in a library (write
 
 describe('findTextProblems', () => {
   it('accepts plain text', () => {
-    expect(findTextProblems('a.ts', '// ng-packagr 21 adds tslib to dependencies.\nconst copyright: string = "© 2026";')).toEqual([]);
+    expect(findTextProblems('a.ts', '// ng-packagr adds tslib to dependencies.\nconst copyright: string = "© 2026";')).toEqual([]);
   });
 
   it.each([
     ['an arrow', 'a → b', 'typographic character'],
     ['an ellipsis', 'wait…', 'typographic character'],
-    ['a middle dot', 'Unit · Angular 21', 'typographic character'],
+    ['a middle dot', 'Unit · Node 22', 'typographic character'],
     ['a long dash', 'one — two', 'typographic character'],
     ['curly quotes', '“quoted”', 'typographic character'],
     ['the Angular private prefix inside a name', 'const formatɵDate: string = name;', 'typographic character'],

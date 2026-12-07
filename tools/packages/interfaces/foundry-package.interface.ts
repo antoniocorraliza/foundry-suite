@@ -4,7 +4,7 @@ import type { ThirdPartyNotice } from './third-party-notice.interface.ts';
 export interface FoundryPackage {
   readonly folder: FoundryPackageFolder;
   readonly name: string;
-  // Peers on other Foundry packages go in foundryPeers: their range is ^<version of that package>.
+  readonly nodeEngine: string;
   readonly peerDependencies: Readonly<Record<string, string>>;
   readonly optionalPeers: ReadonlyArray<string>;
   readonly foundryPeers: ReadonlyArray<FoundryPackageFolder>;

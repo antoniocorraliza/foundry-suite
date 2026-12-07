@@ -4,7 +4,7 @@ import type { FoundryPackageFolder } from '../types/foundry-package-folder.type.
 import { createTarball } from './create-tarball.function.ts';
 import { findPeerProblems } from './find-peer-problems.function.ts';
 
-const ANGULAR: string = '>=21.0.0 <23.0.0';
+const ANGULAR: string = '>=22.0.0 <23.0.0';
 const VERSIONS: ReadonlyMap<FoundryPackageFolder, string> = new Map<FoundryPackageFolder, string>([['foundry-utils', '2.0.0-rc.3']]);
 const UI_PEERS: Readonly<Record<string, string>> = {
   '@angular/common': ANGULAR,

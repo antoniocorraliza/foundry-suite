@@ -9,7 +9,7 @@ const ZONE_PROJECTS: Array<string> = ['utils:Europe-Madrid', 'utils:America-Mexi
 const EXHAUSTIVE_PROJECTS: Array<string> = ZONE_PROJECTS.map((project) => project.replace('utils:', 'utils-exhaustive:'));
 
 function createProjects(isExhaustiveEnabled: boolean): Array<TestProjectInlineConfiguration> {
-  return createUtilsProjects({ browsers: ['chromium'], isCoverageEnabled: false, isExhaustiveEnabled, expectedAngularMajor: 21 });
+  return createUtilsProjects({ browsers: ['chromium'], isCoverageEnabled: false, isExhaustiveEnabled, expectedAngularMajor: 22 });
 }
 
 function listProjectsRunning(file: string, isExhaustiveEnabled: boolean = false): Array<string> {

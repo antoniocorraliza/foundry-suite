@@ -30,7 +30,7 @@ describe('hasReviewCode', () => {
     },
   );
 
-  it.each(['Node 24', 'ubuntu-24.04', 'TS2307', 'Angular 21', 'es2022', 'v1.26.66'])('lets %s through', (text) => {
+  it.each(['Node 24', 'ubuntu-24.04', 'TS2307', 'Angular 22', 'es2022', 'v1.26.66'])('lets %s through', (text) => {
     expect(hasReviewCode(text)).toBe(false);
   });
 

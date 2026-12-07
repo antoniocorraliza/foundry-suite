@@ -31,7 +31,6 @@ jobs:
         uses: ./.github/actions/setup-workspace
         with:
           node-version: '24'
-          angular: '21'
           browsers: chromium
 
       - name: Check the commit messages
