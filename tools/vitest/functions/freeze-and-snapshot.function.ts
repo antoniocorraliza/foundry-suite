@@ -11,7 +11,7 @@ function getBytes(value: object): string {
   return Array.from(view, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-// Freezing a typed array with elements throws, and its bytes are covered by the fingerprint.
+// Freezing a typed array with elements throws
 function freezeDeeply(value: unknown, seen: WeakSet<object>): void {
   if ((typeof value !== 'object' && typeof value !== 'function') || value === null || seen.has(value)) return;
   seen.add(value);
@@ -72,7 +72,7 @@ function createFingerprint(value: unknown): Array<string> {
   return lines;
 }
 
-// Object.freeze does not protect the internal slots of Date, Map and Set, nor the bytes of a buffer: the fingerprint does.
+// Object.freeze misses the slots of Date, Map and Set and the bytes of a buffer: the fingerprint covers them
 export function freezeAndSnapshot<T>(value: T): FrozenSnapshot<T> {
   const before: Array<string> = createFingerprint(value);
   freezeDeeply(value, new WeakSet<object>());

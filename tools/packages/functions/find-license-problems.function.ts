@@ -6,7 +6,6 @@ function readTarballFile(tarball: Tarball, path: string): string {
   return tarball.contents.get(path) ?? '';
 }
 
-// The license field names MIT and the license of each third-party material in the package, as an SPDX expression.
 function createLicenseExpression(tarball: Tarball, sourceFiles: ReadonlyArray<string>): string {
   const noticeLicenses: Array<string> = tarball.foundryPackage.notices
     .filter((notice) => findFileRequiringNotice(notice, tarball, sourceFiles) !== null)

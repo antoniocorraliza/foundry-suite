@@ -78,9 +78,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container:
-      # Its tag must match the Playwright version of the lockfile.
+      # Same Playwright version as the lockfile
       image: mcr.microsoft.com/playwright:v1.65.1-noble
-      # Firefox refuses to run as root in this image: use the runner's user.
+      # Firefox refuses to run as root in this image
       options: --user 1001
     steps:
       - name: Check out
@@ -234,7 +234,7 @@ jobs:
       - name: Compile against Utils with TypeScript 5.5, 6.0 and 7
         run: npm run test:typescript
 
-  # Required check of main: rename "Full level" only with the rule; a new job joins the level through needs.
+  # Required check of main: renamed only together with the ruleset; new jobs join through needs
   result:
     name: Full level
     needs: [gate, unit-node, unit-exhaustive, unit-browsers, smoke-node-26, smoke-consumers, contract-tests]

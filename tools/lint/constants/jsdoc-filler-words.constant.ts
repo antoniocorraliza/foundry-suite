@@ -1,4 +1,3 @@
-// Words that do not add anything to the name of the declaration that a JSDoc describes.
 export const JSDOC_FILLER_WORDS: ReadonlySet<string> = new Set([
   'a',
   'an',

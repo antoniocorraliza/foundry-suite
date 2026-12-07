@@ -1,4 +1,4 @@
-/* The Angular plugin of Vitest compiles with this file, so it must not set noEmit. */
+/* The Angular plugin of Vitest compiles with this file: no noEmit */
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {

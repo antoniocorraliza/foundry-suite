@@ -3,7 +3,7 @@ import type { PublicErrorClass } from '../interfaces/public-error-class.interfac
 
 export function createErrorNameProbeSource(specifier: string, errorClass: PublicErrorClass): string {
   return [
-    // The probe runs on Node without the Angular linker: partially compiled Angular code needs the JIT compiler to load.
+    // No Angular linker on Node: partially compiled code needs the JIT compiler
     ...(ANGULAR_PACKAGES.includes(errorClass.packageFolder) ? ["import '@angular/compiler';"] : []),
     `import { ${errorClass.className} as ProbeError } from '${specifier}';`,
     `console.log(new ProbeError(${errorClass.constructorArguments}).name);`,
