@@ -11,7 +11,7 @@ export interface FoundryDialogPresenter {
   open<C>(component: Type<C>, options: FoundryDialogOpenOptions<C>): FoundryDialogHandle<FoundryDialogResultOf<C>>;
   /** Asks the user to confirm: emits `true` only when confirmed, `false` for any other close, and completes. */
   confirm(options: FoundryConfirmationOptions): Observable<boolean>;
-  /** Closes every open dialog, from the last to the first, as dismissed by `closeAll` */
+  /** Closes every open dialog, from the last to the first, as dismissed by `closeAll`. */
   closeAll(): void;
   readonly openDialogCount: Signal<number>;
 }

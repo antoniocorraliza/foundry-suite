@@ -5,8 +5,8 @@ import type { FoundryDialogOutcome } from '../types/foundry-dialog-outcome.type'
 export interface FoundryDialogHandle<Result> {
   /** Emits once and completes, also when the app is destroyed. */
   readonly outcome: Observable<FoundryDialogOutcome<Result>>;
-  /** Closes the dialog with a result; only the first call to `close` or `dismiss` counts. */
+  /** Closes the dialog with a result. Only the first call to `close` or `dismiss` counts. */
   close(result: Result): void;
-  /** Closes the dialog without a result; only the first call to `close` or `dismiss` counts. */
+  /** Closes the dialog without a result. Only the first call to `close` or `dismiss` counts. */
   dismiss(): void;
 }
