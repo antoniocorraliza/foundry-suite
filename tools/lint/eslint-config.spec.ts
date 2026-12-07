@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 let eslint: ESLint;
 
-// Loading ESLint takes seconds on a busy machine: here, not in the first test
+// Loading ESLint takes seconds on a busy machine
 beforeAll(async () => {
   eslint = new ESLint();
   await eslint.lintText('', { filePath: 'projects/antoniocorraliza/foundry-utils/src/public-api.ts' });

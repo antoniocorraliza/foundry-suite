@@ -31,12 +31,11 @@ import { findTextProblems } from './functions/find-text-problems.function.ts';
 import { findThrowsProblems } from './functions/find-throws-problems.function.ts';
 import { findToolCommentProblems } from './functions/find-tool-comment-problems.function.ts';
 
-// The index lists a deleted file until the deletion is committed
 function listRepositoryFiles(): Array<string> {
   const output: string = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' });
-  return output
-    .split('\n')
-    .filter((path) => CHECKED_FILE.test(path) && !LOCKFILE.test(path) && !SKIPPED_FILES.has(path) && existsSync(path));
+  const paths: Array<string> = output.split('\n');
+  // The index lists a deleted file until the deletion is committed
+  return paths.filter((path) => CHECKED_FILE.test(path) && !LOCKFILE.test(path) && !SKIPPED_FILES.has(path) && existsSync(path));
 }
 
 function main(): number {

@@ -18,7 +18,7 @@ export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
     notices: [
       {
         description: 'Unicode license for the table derived from CLDR (getFirstDayOfWeek)',
-        // The CLDR table must be named *.cldr.constant.ts
+        // Renaming the CLDR table drops its license notice
         whenSourceHas: /\.cldr\.constant\.ts$/,
         noticePath: 'UNICODE-LICENSE.txt',
         licenseId: 'Unicode-3.0',

@@ -43,7 +43,6 @@ const CODE_SHAPE_SELECTORS = [
     message: 'Top-level functions are declared with `function`, not as constants.',
   })),
   { selector: 'PrivateIdentifier', message: 'Private members use the TypeScript `private` modifier, not `#`.' },
-  // Not caught: a return or break inside a nested callback; a for loop with an index (review)
   ...['ForOfStatement[await=false]', 'ForInStatement'].map((loop) => ({
     selector: `${loop}:not(:has(AwaitExpression, BreakStatement, ReturnStatement, YieldExpression))`,
     message: 'Lists are walked with array methods (forEach, map, filter, reduce...): a loop only to await inside it or to stop early.',
@@ -139,7 +138,6 @@ const FUNCTION_VERBS = [
   'wait',
   'write',
 ];
-// main(), names fixed by the designs and Angular hooks; object literal keys are never checked
 const FUNCTION_NAME_EXCEPTIONS = '^(?:main|deepClone|customEquality|endOfDay|localDateTimeToDate|sha256|sha512|startOfDay|ng[A-Z]\\w*)$';
 const FUNCTION_NAME = `^\\u0275?(?:${FUNCTION_VERBS.join('|')})(?![a-z])`;
 const FUNCTION_NAME_MESSAGE = 'Functions start with a verb of FUNCTION_VERBS in eslint.config.mjs (getEntryFiles, not entryFiles).';
@@ -161,7 +159,7 @@ const COMMON_SELECTORS = [
   { selector: 'Identifier[name=/\\$$/]', message: 'Observables end in `Observable`, not `$` (itemsObservable).' },
 ];
 
-// Library exports follow their designs: these rules only see unexported code, bodies and internal members
+// Library exports follow their designs
 const INTERNAL_ACCESS = ":matches([accessibility='private'], [accessibility='protected'])";
 function selectInternalCode(selector, subject) {
   const selectors = [
@@ -278,7 +276,6 @@ const LIBRARY_GENERAL_SELECTORS = [
   ...ANGULAR_SELECTORS,
   ...forbid(selectInternalCode(THIRD_BOOLEAN_PARAMETER, 'Identifier'), BOOLEAN_PARAMETERS_MESSAGE),
 ];
-// No null rule in tests: they compare with what the code returns, undefined included
 const TEST_SELECTORS = [...COMMON_SELECTORS, ...NAMING_SELECTORS];
 const TOKEN_CLASSES = '/^(?:InjectionToken|HttpContextToken)$/';
 const EXEMPT_FILES = ['**/*.spec.ts', '**/*.test-d.ts', '**/*.d.ts'];
