@@ -28,6 +28,7 @@ import { findTemplateJsdocProblems } from './functions/find-template-jsdoc-probl
 import { findTestTitleProblems } from './functions/find-test-title-problems.function.ts';
 import { findTextProblems } from './functions/find-text-problems.function.ts';
 import { findThrowsProblems } from './functions/find-throws-problems.function.ts';
+import { findToolCommentProblems } from './functions/find-tool-comment-problems.function.ts';
 
 // The index lists a deleted file until the deletion is committed
 function listRepositoryFiles(): Array<string> {
@@ -58,6 +59,7 @@ function main(): number {
     }
     if (LIBRARY_TEMPLATE_FILE.test(path) || LIBRARY_COMPONENT_STYLE_FILE.test(path)) problems.push(...findClassNameProblems(path, text));
     if (LIBRARY_TYPESCRIPT_FILE.test(path)) problems.push(...findLibraryCommentProblems(path, text));
+    problems.push(...findToolCommentProblems(path, text));
     if (LIBRARY_TYPESCRIPT_FILE.test(path) && !SPEC_FILE.test(path)) problems.push(...findThrowsProblems(path, text));
     if (LIBRARY_CODE_FILE.test(path)) problems.push(...findNameOnlyJsdocProblems(path, text));
     if (LIBRARY_DEFINITION_FILE.test(path)) problems.push(...findTemplateJsdocProblems(path, text));
