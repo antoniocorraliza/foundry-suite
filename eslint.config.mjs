@@ -220,7 +220,16 @@ const NULL_SELECTORS = NULL_RULES.map(({ selector }) => ({ selector, message: NU
 const LIBRARY_NULL_SELECTORS = NULL_RULES.flatMap(({ selector, subject }) =>
   selectInternalCode(selector, subject).map((internalSelector) => ({ selector: internalSelector, message: NULL_MESSAGE })),
 );
-const GENERAL_SELECTORS = [...COMMON_SELECTORS, ...NAMING_SELECTORS, ...NULL_SELECTORS, ...SUBJECT_SELECTORS];
+const BOOLEAN_PARAMETER = "Identifier[typeAnnotation.typeAnnotation.type='TSBooleanKeyword']";
+const THIRD_BOOLEAN_PARAMETER = `:matches(:function, TSMethodSignature, TSDeclareFunction) > ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER}`;
+const BOOLEAN_PARAMETERS_MESSAGE = 'More than two booleans go in an object with an interface (CONTRIBUTING.md).';
+const GENERAL_SELECTORS = [
+  ...COMMON_SELECTORS,
+  ...NAMING_SELECTORS,
+  ...NULL_SELECTORS,
+  ...SUBJECT_SELECTORS,
+  ...forbid([THIRD_BOOLEAN_PARAMETER], BOOLEAN_PARAMETERS_MESSAGE),
+];
 const ANGULAR_SELECTORS = [
   ...forbid(
     ['Decorator[expression.callee.name=/^(?:Input|Output)$/]'],
@@ -232,6 +241,10 @@ const ANGULAR_SELECTORS = [
   ),
   ...forbid(["CallExpression[callee.name='takeUntil']"], 'Subscriptions end with takeUntilDestroyed(this.destroyRef).'),
   ...forbid(["CallExpression[callee.name='outputFromObservable']"], 'Outputs are declared with output().'),
+  ...forbid(
+    ["CallExpression[callee.name='computed'] > :function > BlockStatement"],
+    'A computed() with a calculation calls a pure function of functions/ with the values of its signals.',
+  ),
   ...forbid(
     [
       "CallExpression[callee.property.name='subscribe'][arguments.length>1]",
@@ -263,6 +276,7 @@ const LIBRARY_GENERAL_SELECTORS = [
   ...LIBRARY_NULL_SELECTORS,
   ...SUBJECT_SELECTORS,
   ...ANGULAR_SELECTORS,
+  ...forbid(selectInternalCode(THIRD_BOOLEAN_PARAMETER, 'Identifier'), BOOLEAN_PARAMETERS_MESSAGE),
 ];
 // No null rule in tests: they compare with what the code returns, undefined included
 const TEST_SELECTORS = [...COMMON_SELECTORS, ...NAMING_SELECTORS];
@@ -463,6 +477,7 @@ export default defineConfig([
       '@angular-eslint/prefer-host-metadata-property': 'error',
       '@angular-eslint/component-max-inline-declarations': ['error', { template: 0, styles: 0, animations: 0 }],
       '@angular-eslint/consistent-component-styles': ['error', 'string'],
+      '@angular-eslint/inject-at-top': 'error',
     },
   },
   {
@@ -478,5 +493,9 @@ export default defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+  },
+  {
+    files: ['projects/**/*.html'],
+    rules: { '@angular-eslint/template/no-multi-token-class-key': 'error' },
   },
 ]);

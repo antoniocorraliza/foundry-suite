@@ -799,3 +799,98 @@ describe('options of the library functions', () => {
     expect(await findMessageLines(reading, `${libraryFile.replace('.ts', '.spec.ts')}`, message)).toEqual([]);
   });
 });
+
+describe('signals derived with a calculation', () => {
+  const message: string = 'A computed() with a calculation';
+  const filePath: string = 'projects/antoniocorraliza/foundry-ui/probe/src/components/foundry-probe/foundry-probe.component.ts';
+
+  it('accepts a computed() that combines signals in one expression', async () => {
+    const code: string = [
+      'export class FoundryProbeComponent {',
+      '  protected readonly title: Signal<string> = computed(() => `${this.label()} ${this.count()}`);',
+      '}',
+      '',
+    ].join('\n');
+    expect(await findMessageLines(code, filePath, message)).toEqual([]);
+  });
+
+  it('rejects a computed() with a body, which belongs in a pure function of functions/', async () => {
+    const code: string = [
+      'export class FoundryProbeComponent {',
+      '  protected readonly title: Signal<string> = computed(() => {',
+      '    const label: string = this.label();',
+      '    return label.trim();',
+      '  });',
+      '}',
+      '',
+    ].join('\n');
+    expect(await findMessageLines(code, filePath, message)).toEqual([2]);
+  });
+});
+
+describe('boolean parameters', () => {
+  const message: string = 'More than two booleans';
+
+  it('accepts two boolean parameters', async () => {
+    const code: string = 'export function runProbe(isQuiet: boolean, hasColor: boolean): void {}\n';
+    expect(await findMessageLines(code, 'tools/probe/probe.ts', message)).toEqual([]);
+  });
+
+  it('rejects a third boolean parameter in the tools and in internal library code', async () => {
+    const toolCode: string = 'export function runProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean): void {}\n';
+    const libraryCode: string = [
+      'function readProbe(isQuiet: boolean, hasColor: boolean, canRetry?: boolean): void {}',
+      '/**',
+      ' * Reads the probe.',
+      ' */',
+      'export function probe(): void {',
+      '  readProbe(true, false);',
+      '}',
+      '',
+    ].join('\n');
+    expect(await findMessageLines(toolCode, 'tools/probe/probe.ts', message)).toEqual([1]);
+    expect(await findMessageLines(libraryCode, 'projects/antoniocorraliza/foundry-utils/src/functions/probe.function.ts', message)).toEqual(
+      [1],
+    );
+  });
+
+  it('leaves the public signatures of the libraries to their design', async () => {
+    const code: string = [
+      '/**',
+      ' * Reads the probe.',
+      ' */',
+      'export function readProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean): void {}',
+      '',
+    ].join('\n');
+    expect(await findMessageLines(code, 'projects/antoniocorraliza/foundry-utils/src/functions/read-probe.function.ts', message)).toEqual(
+      [],
+    );
+  });
+});
+
+describe('rules of angular-eslint 22', () => {
+  const componentPath: string = 'projects/antoniocorraliza/foundry-ui/probe/src/components/foundry-probe/foundry-probe.component.ts';
+  const templatePath: string = 'projects/antoniocorraliza/foundry-ui/probe/src/components/foundry-probe/foundry-probe.component.html';
+
+  it('accepts inject() at the top of a component and rejects it after another member', async () => {
+    const createComponentCode: (members: ReadonlyArray<string>) => string = (members) =>
+      [
+        "import { Component, inject, signal, DestroyRef } from '@angular/core';",
+        "@Component({ selector: 'foundry-probe', templateUrl: './foundry-probe.component.html' })",
+        'export class FoundryProbeComponent {',
+        ...members,
+        '}',
+        '',
+      ].join('\n');
+    const injector: string = '  private readonly destroyRef: DestroyRef = inject(DestroyRef);';
+    const state: string = '  protected readonly isOpen: WritableSignal<boolean> = signal(false);';
+    expect(await findRuleLines(createComponentCode([injector, state]), componentPath, '@angular-eslint/inject-at-top')).toEqual([]);
+    expect(await findRuleLines(createComponentCode([state, injector]), componentPath, '@angular-eslint/inject-at-top')).toEqual([5]);
+  });
+
+  it('accepts one class name per key of a [class] binding and rejects a key with two', async () => {
+    const ruleId: string = '@angular-eslint/template/no-multi-token-class-key';
+    expect(await findRuleLines('<div [class]="{ isOpen: isOpen(), isActive: isActive() }"></div>\n', templatePath, ruleId)).toEqual([]);
+    expect(await findRuleLines('<div [class]="{ \'isOpen isActive\': isOpen() }"></div>\n', templatePath, ruleId)).toEqual([1]);
+  });
+});
