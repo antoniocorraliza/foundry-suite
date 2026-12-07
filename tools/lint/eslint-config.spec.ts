@@ -705,6 +705,11 @@ describe('function names', () => {
     ).toEqual([]);
   });
 
+  it('accepts expect as the verb of a type assertion of the contract tests', async () => {
+    const code: string = ['export function expectType<T extends true>(): void {}', ''].join('\n');
+    expect(await findRuleLines(code, 'contract-tests/src/functions/expect-type.function.ts', ruleId)).toEqual([]);
+  });
+
   it('checks the functions of the tests too', async () => {
     const code: string = ['function tarballOf(): string {', "  return '';", '}', 'tarballOf();', ''].join('\n');
     expect(await findRuleLines(code, 'tools/probe/probe.spec.ts', ruleId)).toEqual([1]);

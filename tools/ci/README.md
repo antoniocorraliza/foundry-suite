@@ -43,7 +43,7 @@ The workspace has a single Angular version, the lowest that Core and UI support:
 
 Two small apps check Foundry Utils as an app would use it. Each has its own manifest and lockfile, so that their tools stay out of the development lockfile (and the Jest globals never meet the Vitest ones), and both run in the full level only, in the `Smoke - Utils consumers` job.
 
-`node tools/packages/install-utils-tarball.ts <app folder>` packs `dist/antoniocorraliza/foundry-utils` with `npm pack` and unpacks the tarball into the `node_modules` of the app, so the apps test what npm would publish.
+`node tools/packages/install-package-tarballs.ts <app folder> <package folder>...` packs each package of `dist/antoniocorraliza/` with `npm pack` and unpacks the tarball into the `node_modules` of the app, so the apps test what npm would publish.
 
 | App                       | Script                    | What it checks                                                                                                                                                                                                                                  |
 | :------------------------ | :------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

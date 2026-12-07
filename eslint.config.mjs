@@ -82,6 +82,7 @@ const FUNCTION_VERBS = [
   'emit',
   'enter',
   'escape',
+  'expect',
   'filter',
   'find',
   'flush',
