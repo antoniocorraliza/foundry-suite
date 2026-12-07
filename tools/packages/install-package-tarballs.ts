@@ -27,7 +27,7 @@ function main(): number {
     return 1;
   }
 
-  // The tarballs have no dependencies, so unpacking them into node_modules installs exactly what npm would publish.
+  // No dependencies in the tarballs: unpacking them installs what npm would publish
   const workDirectory: string = mkdtempSync(join(tmpdir(), 'foundry-tarballs-'));
   packageFolders.forEach((folder) => {
     const tarball: string = packPackage(join(PACKAGES_DIST_DIRECTORY, folder), workDirectory);

@@ -1,4 +1,4 @@
-// Pre-bundled up front: on a cold start Vite sometimes failed to load them in the middle of a run.
+// Pre-bundled: on a cold start Vite sometimes failed to load them in the middle of a run
 export const ANGULAR_OPTIMIZED_DEPENDENCIES: ReadonlyArray<string> = [
   '@angular/common',
   '@angular/common/http',

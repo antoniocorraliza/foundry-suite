@@ -14,6 +14,7 @@ import {
 import { SKIPPED_FILES } from './constants/skipped-files.constant.ts';
 import { EXPORT_TABLE_SPEC_FILE } from './constants/test-table-files.constant.ts';
 import { findClassNameProblems } from './functions/find-class-name-problems.function.ts';
+import { findClassSectionProblems } from './functions/find-class-section-problems.function.ts';
 import { findDecoratorSuffixProblems } from './functions/find-decorator-suffix-problems.function.ts';
 import { findFileNameProblems } from './functions/find-file-name-problems.function.ts';
 import { findFolderSuffixProblem } from './functions/find-folder-suffix-problem.function.ts';
@@ -28,8 +29,9 @@ import { findTemplateJsdocProblems } from './functions/find-template-jsdoc-probl
 import { findTestTitleProblems } from './functions/find-test-title-problems.function.ts';
 import { findTextProblems } from './functions/find-text-problems.function.ts';
 import { findThrowsProblems } from './functions/find-throws-problems.function.ts';
+import { findToolCommentProblems } from './functions/find-tool-comment-problems.function.ts';
 
-// The index still lists a deleted file until the deletion is committed.
+// The index lists a deleted file until the deletion is committed
 function listRepositoryFiles(): Array<string> {
   const output: string = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' });
   return output
@@ -54,10 +56,12 @@ function main(): number {
         ...findDecoratorSuffixProblems(path, text),
         ...findFileNameProblems(path, text),
         ...findFunctionOrderProblems(path, text),
+        ...findClassSectionProblems(path, text),
       );
     }
     if (LIBRARY_TEMPLATE_FILE.test(path) || LIBRARY_COMPONENT_STYLE_FILE.test(path)) problems.push(...findClassNameProblems(path, text));
     if (LIBRARY_TYPESCRIPT_FILE.test(path)) problems.push(...findLibraryCommentProblems(path, text));
+    problems.push(...findToolCommentProblems(path, text));
     if (LIBRARY_TYPESCRIPT_FILE.test(path) && !SPEC_FILE.test(path)) problems.push(...findThrowsProblems(path, text));
     if (LIBRARY_CODE_FILE.test(path)) problems.push(...findNameOnlyJsdocProblems(path, text));
     if (LIBRARY_DEFINITION_FILE.test(path)) problems.push(...findTemplateJsdocProblems(path, text));

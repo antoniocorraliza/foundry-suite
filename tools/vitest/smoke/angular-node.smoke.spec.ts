@@ -13,7 +13,7 @@ class SmokeGreetingComponent {
   readonly name: InputSignal<string> = input.required<string>();
 }
 
-// describe and it are the globals on purpose: imported from vitest, the test would run outside the zone.js ProxyZone.
+// Global describe and it on purpose: imported from vitest, the test runs outside the ProxyZone
 describe('smoke: Angular on Node (jsdom)', () => {
   it('runs with the expected Angular major', () => {
     expect(Number(VERSION.major)).toBe(inject('expectedAngularMajor'));

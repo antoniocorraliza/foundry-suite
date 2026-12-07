@@ -11,16 +11,16 @@ import { createAngularPlugin } from './create-angular-plugin.function.ts';
 import { getTimeZoneSlug } from './get-time-zone-slug.function.ts';
 
 function filterBrowsersToRun(browsers: ReadonlyArray<TestBrowser>, environment: TestEnvironment): ReadonlyArray<TestBrowser> {
-  // V8 coverage only works with Chromium in browser mode, so a coverage run drops the other browsers.
+  // V8 coverage only works with Chromium in browser mode
   return browsers.filter((browser) => environment.browsers.includes(browser) && (!environment.isCoverageEnabled || browser === 'chromium'));
 }
 
-// Returns an empty list when none of its browsers is selected: Vitest rejects a browser project without instances.
+// Vitest rejects a browser project without instances
 export function createBrowserProjects(options: BrowserProjectOptions): Array<TestProjectInlineConfiguration> {
   const browsers: ReadonlyArray<TestBrowser> = filterBrowsersToRun(options.browsers ?? TEST_BROWSERS, options.environment);
   if (browsers.length === 0) return [];
   const timeZones: ReadonlyArray<string> | undefined = options.timeZones;
-  // Each time zone needs its own browser context, so its own provider.
+  // Each time zone needs its own browser context
   const instances: Array<BrowserInstanceOption> = timeZones
     ? browsers.flatMap((browser) =>
         timeZones.map((timeZone) => ({

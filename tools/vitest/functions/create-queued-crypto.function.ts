@@ -8,7 +8,7 @@ export function createQueuedCrypto(bytes: ReadonlyArray<number>): QueuedCrypto {
   const queue: Array<number> = [...bytes];
   const queuedCrypto: QueuedCrypto = {
     getRandomValues<T extends ArrayBufferView>(this: unknown, array: T): T {
-      // Node and the browsers throw when getRandomValues is called without crypto as this, and so does the stand-in.
+      // Node and the browsers throw without crypto as this, and so does the stand-in
       if (this !== queuedCrypto) throw new TypeError('[create-queued-crypto]: getRandomValues was called without crypto as this');
       const view: Uint8Array = new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
       view.set(Array.from(view, () => queue.shift() ?? 0));

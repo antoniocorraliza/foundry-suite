@@ -4,7 +4,7 @@ const ANGULAR_RANGE: string = '>=22.0.0 <23.0.0';
 const ANGULAR_NODE_ENGINE: string = '^22.22.3 || ^24.15.0 || >=26.0.0';
 const UTILS_NODE_ENGINE: string = '>=22.12.0';
 const RXJS_RANGE: string = '^7.8.0';
-// In build order: UI needs Utils compiled in dist/ to keep it out of its own bundle.
+// Build order: UI needs Utils built in dist/
 export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
   {
     folder: 'foundry-utils',
@@ -18,7 +18,7 @@ export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
     notices: [
       {
         description: 'Unicode license for the table derived from CLDR (getFirstDayOfWeek)',
-        // The generated CLDR table must be named *.cldr.constant.ts for this check to see it.
+        // The CLDR table must be named *.cldr.constant.ts
         whenSourceHas: /\.cldr\.constant\.ts$/,
         noticePath: 'UNICODE-LICENSE.txt',
         licenseId: 'Unicode-3.0',
@@ -54,7 +54,7 @@ export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
     },
     optionalPeers: ['@angular/router'],
     foundryPeers: ['foundry-utils'],
-    // Style sheets are imported only for their effect: without this a bundler could drop them.
+    // Style sheets are imported for their effect: a bundler could drop them
     sideEffects: ['**/*.css'],
     nonEntryExports: ['./styles/*.css'],
     notices: [

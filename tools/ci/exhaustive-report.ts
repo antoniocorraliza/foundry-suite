@@ -2,7 +2,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { createExhaustiveReport } from './functions/create-exhaustive-report.function.ts';
 import type { VitestJsonReport } from './interfaces/vitest-json-report.interface.ts';
 
-// The time of each exhaustive spec goes to the job summary; the tests themselves decide whether the job fails.
+// Only a report: the tests decide whether the job fails
 function main(): number {
   const [file, timeZone] = process.argv.slice(2);
   if (file === undefined || timeZone === undefined) {

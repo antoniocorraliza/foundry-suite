@@ -19,7 +19,7 @@ function readTemplateClassNames(line: string): Array<string> {
   return [...staticNames, ...[...line.matchAll(CLASS_BINDING)].map((match) => match[1] ?? '')];
 }
 
-// Only selectors carry class names: the part before `{`, or a line of a selector list that ends in a comma.
+// Class names only in selectors: before `{`, or a selector line that ends in a comma
 function readStyleClassNames(line: string): Array<string> {
   const code: string = line.replace(STYLE_STRING_OR_URL, '');
   if (code.trimStart().startsWith('@') || STYLE_DECLARATION.test(code)) return [];

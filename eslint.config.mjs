@@ -35,7 +35,7 @@ const LIFECYCLE_HOOK_SELECTORS = [
 ];
 const TOP_LEVEL = ['Program > ', 'Program > ExportNamedDeclaration > '];
 const FUNCTION_VALUE_TYPES = '/^(?:ArrowFunctionExpression|FunctionExpression)$/';
-// Functional interceptors, guards and resolvers keep the constant with the type that Angular expects (HttpInterceptorFn...).
+// Interceptors, guards and resolvers keep a constant typed as Angular expects (HttpInterceptorFn...)
 const FUNCTION_VALUE = `[init.type=${FUNCTION_VALUE_TYPES}]:not([id.typeAnnotation.typeAnnotation.typeName.name=/Fn$/])`;
 const CODE_SHAPE_SELECTORS = [
   ...TOP_LEVEL.map((prefix) => ({
@@ -43,13 +43,12 @@ const CODE_SHAPE_SELECTORS = [
     message: 'Top-level functions are declared with `function`, not as constants.',
   })),
   { selector: 'PrivateIdentifier', message: 'Private members use the TypeScript `private` modifier, not `#`.' },
-  // A return or break inside a nested callback also lets a loop through. A for loop with an index is left to the review.
+  // Not caught: a return or break inside a nested callback; a for loop with an index (review)
   ...['ForOfStatement[await=false]', 'ForInStatement'].map((loop) => ({
     selector: `${loop}:not(:has(AwaitExpression, BreakStatement, ReturnStatement, YieldExpression))`,
     message: 'Lists are walked with array methods (forEach, map, filter, reduce...): a loop only to await inside it or to stop early.',
   })),
 ];
-// Every function starts with a verb of this list; add one here when a new name needs it.
 const FUNCTION_VERBS = [
   'add',
   'apply',
@@ -140,7 +139,7 @@ const FUNCTION_VERBS = [
   'wait',
   'write',
 ];
-// main(), the names of the Utils design and Angular's lifecycle hooks keep their names; object literal keys are not checked.
+// main(), names fixed by the designs and Angular hooks; object literal keys are never checked
 const FUNCTION_NAME_EXCEPTIONS = '^(?:main|deepClone|customEquality|endOfDay|localDateTimeToDate|sha256|sha512|startOfDay|ng[A-Z]\\w*)$';
 const FUNCTION_NAME = `^\\u0275?(?:${FUNCTION_VERBS.join('|')})(?![a-z])`;
 const FUNCTION_NAME_MESSAGE = 'Functions start with a verb of FUNCTION_VERBS in eslint.config.mjs (getEntryFiles, not entryFiles).';
@@ -162,7 +161,7 @@ const COMMON_SELECTORS = [
   { selector: 'Identifier[name=/\\$$/]', message: 'Observables end in `Observable`, not `$` (itemsObservable).' },
 ];
 
-// The libraries export what their designs fix: there, these rules only see unexported code, function bodies and internal members.
+// Library exports follow their designs: these rules only see unexported code, bodies and internal members
 const INTERNAL_ACCESS = ":matches([accessibility='private'], [accessibility='protected'])";
 function selectInternalCode(selector, subject) {
   const selectors = [
@@ -201,7 +200,6 @@ const NAMING_RULES = [
   ),
   ...createNamingSelectors('/Subject$/', [SUBJECT_TYPE], 'TSTypeReference', 'Subjects end in `Subject` (itemsSubject).'),
 ];
-// A Subject is never public, not even in the libraries: it is exposed with asObservable() as xObservable.
 const SUBJECT_SELECTORS = forbid(
   [`PropertyDefinition:not([accessibility='private']) > TSTypeAnnotation > ${SUBJECT_TYPE}`],
   'Subjects are private: expose them with asObservable() as xObservable.',
@@ -222,7 +220,16 @@ const NULL_SELECTORS = NULL_RULES.map(({ selector }) => ({ selector, message: NU
 const LIBRARY_NULL_SELECTORS = NULL_RULES.flatMap(({ selector, subject }) =>
   selectInternalCode(selector, subject).map((internalSelector) => ({ selector: internalSelector, message: NULL_MESSAGE })),
 );
-const GENERAL_SELECTORS = [...COMMON_SELECTORS, ...NAMING_SELECTORS, ...NULL_SELECTORS, ...SUBJECT_SELECTORS];
+const BOOLEAN_PARAMETER = "Identifier[typeAnnotation.typeAnnotation.type='TSBooleanKeyword']";
+const THIRD_BOOLEAN_PARAMETER = `:matches(:function, TSMethodSignature, TSDeclareFunction) > ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER}`;
+const BOOLEAN_PARAMETERS_MESSAGE = 'More than two booleans go in an object with an interface (CONTRIBUTING.md).';
+const GENERAL_SELECTORS = [
+  ...COMMON_SELECTORS,
+  ...NAMING_SELECTORS,
+  ...NULL_SELECTORS,
+  ...SUBJECT_SELECTORS,
+  ...forbid([THIRD_BOOLEAN_PARAMETER], BOOLEAN_PARAMETERS_MESSAGE),
+];
 const ANGULAR_SELECTORS = [
   ...forbid(
     ['Decorator[expression.callee.name=/^(?:Input|Output)$/]'],
@@ -235,6 +242,10 @@ const ANGULAR_SELECTORS = [
   ...forbid(["CallExpression[callee.name='takeUntil']"], 'Subscriptions end with takeUntilDestroyed(this.destroyRef).'),
   ...forbid(["CallExpression[callee.name='outputFromObservable']"], 'Outputs are declared with output().'),
   ...forbid(
+    ["CallExpression[callee.name='computed'] > :function > BlockStatement"],
+    'A computed() with a calculation calls a pure function of functions/ with the values of its signals.',
+  ),
+  ...forbid(
     [
       "CallExpression[callee.property.name='subscribe'][arguments.length>1]",
       "CallExpression[callee.property.name='subscribe'] > ObjectExpression > Property[key.name='error']",
@@ -242,12 +253,10 @@ const ANGULAR_SELECTORS = [
     'The errors of an Observable are handled with catchError inside pipe().',
   ),
 ];
-// The one service that keeps a subscription alive on purpose disables the rule with its reason.
 const SERVICE_SELECTORS = forbid(
   ["CallExpression[callee.property.name='subscribe']"],
   'Services do not subscribe: they expose state with toSignal() and return the Observable for the rest.',
 );
-// Options that are not an enum, a boolean or an integer keep their own reader (see Exceptions in CONTRIBUTING.md).
 const OWN_READER_OPTIONS = '/^(?:customEquality|fields|protocols|accept|columns|signal)$/';
 const OTHER_THAN_OWN_READER_OPTIONS = `:not([property.name=${OWN_READER_OPTIONS}]):not([property.value=${OWN_READER_OPTIONS}])`;
 const OPTION_SELECTORS = forbid(
@@ -267,8 +276,9 @@ const LIBRARY_GENERAL_SELECTORS = [
   ...LIBRARY_NULL_SELECTORS,
   ...SUBJECT_SELECTORS,
   ...ANGULAR_SELECTORS,
+  ...forbid(selectInternalCode(THIRD_BOOLEAN_PARAMETER, 'Identifier'), BOOLEAN_PARAMETERS_MESSAGE),
 ];
-// Tests compare with undefined when the code under test returns it.
+// No null rule in tests: they compare with what the code returns, undefined included
 const TEST_SELECTORS = [...COMMON_SELECTORS, ...NAMING_SELECTORS];
 const TOKEN_CLASSES = '/^(?:InjectionToken|HttpContextToken)$/';
 const EXEMPT_FILES = ['**/*.spec.ts', '**/*.test-d.ts', '**/*.d.ts'];
@@ -277,7 +287,6 @@ const NAMED_OBJECT_TYPES = forbid(['TSTypeLiteral'], NAMED_OBJECT_TYPES_MESSAGE)
 const LIBRARY_NAMED_OBJECT_TYPES = forbid(selectInternalCode('TSTypeLiteral', 'TSTypeLiteral'), NAMED_OBJECT_TYPES_MESSAGE);
 const LIBRARY_FILES = 'projects/**/';
 const PUBLIC_PROPERTY = "PropertyDefinition:not([accessibility='private']):not([accessibility='protected'])";
-// The name of an error class is its literal value: a JSDoc there would only repeat it.
 const ERROR_CLASS_NAME = "[override=true][readonly=true][key.name='name']";
 function createJsdocOptions(publicProperty) {
   return {
@@ -349,7 +358,7 @@ const TYPEDEF_OPTIONS = {
   arrayDestructuring: false,
   objectDestructuring: false,
 };
-// no-restricted-syntax takes the last matching block whole, so every block repeats the common selectors.
+// no-restricted-syntax keeps only the last matching block: each block repeats the common selectors
 const FILE_KINDS = [
   { pattern: '*.ts', selectors: CODE_FILE_SELECTORS },
   { pattern: '*.service.ts', selectors: [...CODE_FILE_SELECTORS, ...SERVICE_SELECTORS], isLibraryOnly: true },
@@ -358,14 +367,14 @@ const FILE_KINDS = [
   {
     pattern: 'constants/**/*.ts',
     selectors: CONSTANT_FILE_SELECTORS,
-    // A closed list is `as const`, and its type is derived from it in types/.
+    // Closed lists are `as const` without an annotation
     rules: { '@typescript-eslint/typedef': ['error', { ...TYPEDEF_OPTIONS, variableDeclaration: false }] },
   },
   { pattern: 'tokens/**/*.ts', selectors: TOKEN_FILE_SELECTORS },
   {
     pattern: 'errors/**/*.ts',
     selectors: ERROR_FILE_SELECTORS,
-    // The name of an error class is a literal type with its type annotation, as typedef asks.
+    // The literal name of an error class needs its annotation for typedef
     rules: { '@typescript-eslint/prefer-as-const': 'off', 'max-classes-per-file': ['error', 1] },
   },
 ];
@@ -400,7 +409,7 @@ export default defineConfig([
         'val',
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
-      // One inner list: the groups keep their order but are not separated by blank lines.
+      // One inner list: groups in order, without blank lines between them
       'simple-import-sort/imports': [
         'error',
         { groups: [['^\\u0000', '^node:', '^@?\\w', '^@antoniocorraliza(?:/|$)', '^@foundry-test(?:/|$)', '^\\.']] },
@@ -418,7 +427,7 @@ export default defineConfig([
       '@typescript-eslint/consistent-generic-constructors': ['error', 'type-annotation'],
       '@typescript-eslint/explicit-function-return-type': ['error', { allowExpressions: true, allowTypedFunctionExpressions: true }],
       '@typescript-eslint/no-inferrable-types': 'off',
-      // Deprecated in typescript-eslint 8.33 but still working, and nothing else requires annotations on variables.
+      // Deprecated in typescript-eslint 8.33 but working, and the only rule for annotated variables
       '@typescript-eslint/typedef': ['error', TYPEDEF_OPTIONS],
     },
   },
@@ -461,13 +470,14 @@ export default defineConfig([
       'jsdoc/require-returns-description': 'error',
       'jsdoc/no-blank-blocks': 'error',
       'jsdoc/no-blank-block-descriptions': 'error',
-      // A pure annotation looks like a JSDoc tag to this rule; the bundlers need it written with @.
+      // A pure annotation looks like a JSDoc tag to this rule
       'jsdoc/no-bad-blocks': ['error', { ignore: ['ts-check', 'ts-expect-error', 'ts-ignore', 'ts-nocheck', '__PURE__'] }],
       'jsdoc/no-multi-asterisks': 'error',
       'jsdoc/check-alignment': 'error',
       '@angular-eslint/prefer-host-metadata-property': 'error',
       '@angular-eslint/component-max-inline-declarations': ['error', { template: 0, styles: 0, animations: 0 }],
       '@angular-eslint/consistent-component-styles': ['error', 'string'],
+      '@angular-eslint/inject-at-top': 'error',
     },
   },
   {
@@ -483,5 +493,9 @@ export default defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+  },
+  {
+    files: ['projects/**/*.html'],
+    rules: { '@angular-eslint/template/no-multi-token-class-key': 'error' },
   },
 ]);

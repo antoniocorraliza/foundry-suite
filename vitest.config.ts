@@ -24,7 +24,7 @@ export default defineConfig((): ViteUserConfig => {
         provider: 'v8',
         include: ['projects/antoniocorraliza/**/src/**/*.ts'],
         exclude: ['**/*.spec.ts', '**/*.test-d.ts', '**/*.d.ts'],
-        // One threshold per entry, so a weak entry cannot hide behind the average.
+        // One threshold per entry: a weak entry cannot hide behind the average
         thresholds: {
           'projects/antoniocorraliza/foundry-utils/src/**': { lines: 95, branches: 90 },
           'projects/antoniocorraliza/foundry-utils/browser/src/**': { lines: 95, branches: 90 },

@@ -3,7 +3,7 @@ import type { Alias } from 'vite';
 import type { TestProjectInlineConfiguration } from 'vitest/config';
 import { PACKAGES_SOURCE_DIRECTORY } from '../../packages/constants/package-directories.constant.ts';
 
-// Vite does not read the tsconfig paths, so the tests resolve the Foundry packages to their source, and @foundry-test to tools/vitest, with these aliases.
+// Vite ignores the paths of tsconfig
 function createSourceAliases(): Array<Alias> {
   const directory: string = fileURLToPath(new URL(`../../../${PACKAGES_SOURCE_DIRECTORY}`, import.meta.url));
   const testDirectory: string = fileURLToPath(new URL('..', import.meta.url));

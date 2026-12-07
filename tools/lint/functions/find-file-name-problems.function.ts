@@ -11,7 +11,7 @@ function isExportedConstant(statement: ts.Statement): boolean {
   );
 }
 
-// A file of constants may group several of one topic and is named after the topic, so only what it exports is checked.
+// A constants file is named after its topic: only what it exports is checked
 function findConstantFileProblems(path: string, source: ts.SourceFile): Array<string> {
   const names: Array<string> = listExportedNames(source);
   const constantNames: Array<string> = source.statements

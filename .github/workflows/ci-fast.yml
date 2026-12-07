@@ -1,4 +1,4 @@
-# Push only: GitHub takes the check of the head commit of a pull request from the push.
+# Push only: a pull request takes the check of its head commit
 name: CI fast
 
 on:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   fast:
-    # Required check of main: "Fast level". Do not rename it without changing the rule.
+    # Required check of main: renamed only together with the ruleset
     name: Fast level
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The whole history, so that the commits of the branch can be compared with origin/main.
+          # Whole history: the commits of the branch are compared with origin/main
           fetch-depth: 0
 
       - name: Set up the workspace

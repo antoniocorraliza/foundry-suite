@@ -1,4 +1,4 @@
-# Separate from the full level so that editing the title runs it again without running the whole level.
+# Apart from the full level: editing the title reruns only this check
 name: Pull request title
 
 on:
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: '24'
 
-      # The title is passed through the environment, never written into the script.
+      # The title goes through the environment, never into the script
       - name: Check the title (it becomes the squash commit)
         env:
           TITLE: ${{ github.event.pull_request.title }}

@@ -21,12 +21,12 @@ runs:
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version: ${{ inputs.node-version }}
-        # Without it, setup-node may take an older release of the line cached on the runner.
+        # setup-node may reuse an older release cached on the runner
         check-latest: true
         cache: npm
         cache-dependency-path: package-lock.json
 
-    # Node 22 ships npm 10, which ignores allowScripts and would run every install script.
+    # npm 10 of Node 22 ignores allowScripts and runs every install script
     - name: Pin npm 11.21.3 (allowScripts policy)
       shell: bash
       run: |
@@ -76,7 +76,7 @@ runs:
       shell: bash
       run: npx playwright install --only-shell ${{ steps.playwright.outputs.list }}
 
-    # Also on a cache hit, which keeps no system packages; the runner image has those of Chrome, so Chromium alone skips it.
+    # Also on a cache hit: the cache keeps no system packages
     - name: Install the system packages of the browsers
       if: steps.playwright.outputs.install == 'true' && inputs.browsers != 'chromium'
       shell: bash

@@ -22,7 +22,7 @@ function readBaseReference(mergeBase: string): SizeReference | null {
   }
 }
 
-// A changelog that the merge base does not have is new: every line counts as added, also before it is committed.
+// A changelog that the merge base lacks is new: every line counts as added
 function readAddedLines(mergeBase: string, changelogPath: string): Array<string> {
   try {
     runGit(['cat-file', '-e', `${mergeBase}:${changelogPath}`]);
