@@ -862,9 +862,12 @@ describe('boolean parameters', () => {
       'export class Probe {',
       '  constructor(private readonly isQuiet: boolean, private readonly hasColor: boolean, private readonly canRetry: boolean) {}',
       '}',
+      'export class OtherProbe {',
+      '  constructor(private readonly isQuiet: boolean, private readonly hasColor: boolean, private readonly canRetry: boolean = false) {}',
+      '}',
       '',
     ].join('\n');
-    expect(await findMessageLines(code, 'tools/probe/probe.ts', message)).toEqual([1, 2, 3, 5]);
+    expect(await findMessageLines(code, 'tools/probe/probe.ts', message)).toEqual([1, 2, 3, 5, 8]);
   });
 
   it('leaves the public signatures of the libraries to their design', async () => {
