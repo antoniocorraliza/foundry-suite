@@ -32,4 +32,15 @@ describe('findManifestProblems', () => {
       '"repository.directory" must be "projects/antoniocorraliza/foundry-utils"',
     ]);
   });
+
+  it('asks Core and UI for the Node range of Angular, not the one of Utils', () => {
+    const manifest: PackageManifest = {
+      ...UTILS,
+      name: '@antoniocorraliza/foundry-core',
+      repository: { url: 'git+https://github.com/antoniocorraliza/foundry-suite.git', directory: 'projects/antoniocorraliza/foundry-core' },
+    };
+    expect(findManifestProblems(createTarball('foundry-core', manifest))).toEqual([
+      '"engines.node" must be "^22.22.3 || ^24.15.0 || >=26.0.0"',
+    ]);
+  });
 });

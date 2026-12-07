@@ -1,5 +1,5 @@
 import { PACKAGES_SOURCE_DIRECTORY } from '../constants/package-directories.constant.ts';
-import { NODE_ENGINE, REPOSITORY_URL } from '../constants/package-settings.constant.ts';
+import { REPOSITORY_URL } from '../constants/package-settings.constant.ts';
 import type { Tarball } from '../interfaces/tarball.interface.ts';
 
 export function findManifestProblems(tarball: Tarball): Array<string> {
@@ -7,7 +7,7 @@ export function findManifestProblems(tarball: Tarball): Array<string> {
   const problems: Array<string> = [];
   if (manifest.name !== foundryPackage.name) problems.push(`"name" is "${manifest.name ?? ''}"`);
   if (manifest.type !== 'module') problems.push('"type" must be "module"');
-  if (manifest.engines?.['node'] !== NODE_ENGINE) problems.push(`"engines.node" must be "${NODE_ENGINE}"`);
+  if (manifest.engines?.['node'] !== foundryPackage.nodeEngine) problems.push(`"engines.node" must be "${foundryPackage.nodeEngine}"`);
   if (JSON.stringify(manifest.sideEffects) !== JSON.stringify(foundryPackage.sideEffects)) {
     problems.push(`"sideEffects" is ${JSON.stringify(manifest.sideEffects)}, expected ${JSON.stringify(foundryPackage.sideEffects)}`);
   }

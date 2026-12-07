@@ -1,12 +1,15 @@
 import type { FoundryPackage } from '../interfaces/foundry-package.interface.ts';
 
-const ANGULAR_RANGE: string = '>=21.0.0 <23.0.0';
+const ANGULAR_RANGE: string = '>=22.0.0 <23.0.0';
+const ANGULAR_NODE_ENGINE: string = '^22.22.3 || ^24.15.0 || >=26.0.0';
+const UTILS_NODE_ENGINE: string = '>=22.12.0';
 const RXJS_RANGE: string = '^7.8.0';
 // In build order: UI needs Utils compiled in dist/ to keep it out of its own bundle.
 export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
   {
     folder: 'foundry-utils',
     name: '@antoniocorraliza/foundry-utils',
+    nodeEngine: UTILS_NODE_ENGINE,
     peerDependencies: {},
     optionalPeers: [],
     foundryPeers: [],
@@ -25,6 +28,7 @@ export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
   {
     folder: 'foundry-core',
     name: '@antoniocorraliza/foundry-core',
+    nodeEngine: ANGULAR_NODE_ENGINE,
     peerDependencies: {
       '@angular/common': ANGULAR_RANGE,
       '@angular/core': ANGULAR_RANGE,
@@ -40,6 +44,7 @@ export const FOUNDRY_PACKAGES: ReadonlyArray<FoundryPackage> = [
   {
     folder: 'foundry-ui',
     name: '@antoniocorraliza/foundry-ui',
+    nodeEngine: ANGULAR_NODE_ENGINE,
     peerDependencies: {
       '@angular/common': ANGULAR_RANGE,
       '@angular/core': ANGULAR_RANGE,

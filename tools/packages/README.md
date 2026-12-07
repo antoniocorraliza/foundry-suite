@@ -46,10 +46,10 @@ Run it after `npm run build`. It packs each package with `npm pack`, unpacks the
 | `any`          | no `any` in the published `.d.ts` files                                                                                                                                                                                           |
 | `dependencies` | `dependencies` is empty; no `optionalDependencies` or `bundleDependencies`                                                                                                                                                        |
 | `peers`        | the peers in `constants/foundry-packages.constant.ts`, and Foundry peers as `^<version of that package>`                                                                                                                          |
-| `manifest`     | `name`, `type`, `engines`, `sideEffects` and `repository`                                                                                                                                                                         |
+| `manifest`     | `name`, `type`, `engines.node` of each package, `sideEffects` and `repository`                                                                                                                                                    |
 | `notices`      | the third-party notices are in the tarball when the material they cover is in the package                                                                                                                                         |
 
-The expected values (peers, `sideEffects`, non-entry exports, notices) are in `constants/foundry-packages.constant.ts`: change them there.
+The expected values (Node range, peers, `sideEffects`, non-entry exports, notices) are in `constants/foundry-packages.constant.ts`: change them there.
 
 ## Third-party notices
 
