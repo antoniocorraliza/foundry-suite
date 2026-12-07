@@ -11,6 +11,7 @@ npm test
 npm run build
 npm run check:packages
 npm run size             # size of each entry: see tools/size/README.md
+npm run test:contracts   # port types and validators compiled as an app: see tools/contracts/README.md
 ```
 
 `npm run format` fixes the formatting. CI runs the same checks: see `tools/ci/README.md`.
@@ -433,6 +434,8 @@ Each file is named after the one name it exports, in kebab-case, without the `ɵ
 
 A piece with an error class keeps it in `errors/`, like the HTTP client of Core: `src/errors/foundry-api.error.ts`.
 
+The port types that Core shares with UI are the exception: they live in a `contract/` folder of Core and of each entry of UI that implements a port, with the folders of this rule inside (see Exceptions).
+
 An error class always assigns its `name` as a literal, because that value is what survives minification, and declares it with the literal type. A class with subclasses and the JSDoc of that `name` are exceptions (see Exceptions).
 
 ```ts
@@ -747,6 +750,17 @@ readonly disabled: InputSignal<boolean> = input(false);
 ```
 
 Checked by: ESLint and `tools/lint/check-text.ts` skip the exported declarations of `projects/`, but still check their function bodies and their private and protected members. Something exported only for another internal file, or exported with a separate `export { x }`, is seen as public: review.
+
+### The port types of Core and their copies in UI
+
+The types of the ports of Core (`FoundryUserNotifier`, `FoundryDialogPresenter` and the types they use) live in `foundry-core/src/contract/`, and each entry of UI that implements a port keeps a copy of them in its own `src/contract/` (`notification/`, `dialog/`), at the same paths and byte for byte. Inside `contract/`, files follow rule 13; the folder marks what is copied, so the files of UI under it are never edited by hand. `FoundryDialogDataOption` and `FoundryDialogReferenceCheck` are exported only from their own file, yet they are public API written as the design fixes them, inline object types included, because they appear in the published `.d.ts`. Why: UI does not import Core, and TypeScript only treats two conditional types from different packages as the same when the text after each `extends` is identical.
+
+```
+projects/antoniocorraliza/foundry-core/src/contract/types/foundry-dialog-data-of.type.ts
+projects/antoniocorraliza/foundry-ui/dialog/src/contract/types/foundry-dialog-data-of.type.ts   (copy)
+```
+
+Checked by: `npm run contracts:check`, inside `npm run lint`, compares each copy with its Core file and rejects an import of anything but `@angular/core`, `rxjs` or another port type of the same entry; `npm run contracts:update` rewrites the copies. ESLint lets a port type leave `_Read` unused (`infer _Read, infer Value` reads an input). `npm run test:contracts` compiles them as an app would. How to add or change a port type: `tools/contracts/README.md`.
 
 ### Options with their own reader
 

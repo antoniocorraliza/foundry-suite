@@ -9,7 +9,7 @@ Both use `.github/actions/setup-workspace` (Node, npm, dependencies and browsers
 
 ## Fast level
 
-Node 24, one job: `npm ci`, commit messages of the branch (`tools/ci/check-commits.ts origin/main..HEAD`), production audit, lint, warm-up, unit tests on Node and Chromium, build, `check:packages`, size of each entry (`npm run size`) and the changelog line of the entries that grew (`npm run size:changelog`).
+Node 24, one job: `npm ci`, commit messages of the branch (`tools/ci/check-commits.ts origin/main..HEAD`), production audit, lint (with the copies of the port types, `npm run contracts:check`), warm-up, unit tests on Node and Chromium, build, `check:packages`, size of each entry (`npm run size`) and the changelog line of the entries that grew (`npm run size:changelog`).
 
 ## Pull request title
 
@@ -24,6 +24,7 @@ Node 24, one job: `npm ci`, commit messages of the branch (`tools/ci/check-commi
 | `Unit - exhaustive date specs - <time zone>` (four jobs)    |  22  | none                                                |     yes      |     yes      |
 | `Smoke - Node 26` (smoke tests, build and `check:packages`) |  26  | none                                                |      no      |     yes      |
 | `Smoke - Utils consumers` (Jest and TypeScript matrix)      |  22  | none                                                |     yes      |     yes      |
+| `Contract tests` (build and `npm run test:contracts`)       |  24  | none                                                |     yes      |     yes      |
 
 Every unit job but the exhaustive ones runs the zone.js and the zoneless projects.
 
@@ -43,7 +44,7 @@ The workspace has a single Angular version, the lowest that Core and UI support:
 
 Two small apps check Foundry Utils as an app would use it. Each has its own manifest and lockfile, so that their tools stay out of the development lockfile (and the Jest globals never meet the Vitest ones), and both run in the full level only, in the `Smoke - Utils consumers` job.
 
-`node tools/packages/install-utils-tarball.ts <app folder>` packs `dist/antoniocorraliza/foundry-utils` with `npm pack` and unpacks the tarball into the `node_modules` of the app, so the apps test what npm would publish.
+`node tools/packages/install-package-tarballs.ts <app folder> <package folder>...` packs each package of `dist/antoniocorraliza/` with `npm pack` and unpacks the tarball into the `node_modules` of the app, so the apps test what npm would publish.
 
 | App                       | Script                    | What it checks                                                                                                                                                                                                                                  |
 | :------------------------ | :------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

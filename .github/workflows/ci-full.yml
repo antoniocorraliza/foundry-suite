@@ -178,6 +178,30 @@ jobs:
       - name: Check the packages
         run: npm run check:packages
 
+  contract-tests:
+    name: Contract tests
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.run != 'false' && !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up the workspace
+        uses: ./.github/actions/setup-workspace
+        with:
+          node-version: '24'
+          browsers: none
+
+      - name: Build
+        run: npm run build
+
+      - name: Compile the port types and validators against the tarballs, with and without exactOptionalPropertyTypes
+        run: npm run test:contracts
+
   smoke-consumers:
     name: Smoke - Utils consumers
     needs: gate
@@ -213,7 +237,7 @@ jobs:
   # Required check of main: rename "Full level" only with the rule; a new job joins the level through needs.
   result:
     name: Full level
-    needs: [gate, unit-node, unit-exhaustive, unit-browsers, smoke-node-26, smoke-consumers]
+    needs: [gate, unit-node, unit-exhaustive, unit-browsers, smoke-node-26, smoke-consumers, contract-tests]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
