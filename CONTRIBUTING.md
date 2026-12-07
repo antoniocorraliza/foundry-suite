@@ -35,7 +35,7 @@ This applies to `tools/` and the configuration:
 
 ```ts
 // Yes
-// ng-packagr 21 adds tslib to dependencies even when nothing imports it.
+// ng-packagr adds tslib to dependencies even when nothing imports it.
 
 // No
 // TestBed on Node (jsdom) without zone.js.

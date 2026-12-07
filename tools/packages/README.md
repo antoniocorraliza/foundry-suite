@@ -32,7 +32,7 @@ projects/antoniocorraliza/<package>/<entry>/src/*.spec.ts      (tests next to th
 
 `npm run build` builds Utils, Core and UI, in that order. UI has Utils as a peer dependency: ng-packagr must find Utils already compiled in `dist/` to keep it out of the UI bundle. Core and Utils do not depend on other Foundry packages.
 
-After each `ng build`, `strip-tslib.ts` removes the `tslib` dependency that ng-packagr 21 adds to every built `package.json` whose source manifest does not declare it. The code is compiled with `importHelpers: false`, so it never imports tslib.
+After each `ng build`, `strip-tslib.ts` removes the `tslib` dependency that ng-packagr adds to every built `package.json` whose source manifest does not declare it. The code is compiled with `importHelpers: false`, so it never imports tslib.
 
 ## `npm run check:packages`
 
