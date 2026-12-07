@@ -6,9 +6,9 @@ export class FoundryCsvParseError extends FoundryUtilsError {
   override readonly name: 'FoundryCsvParseError' = 'FoundryCsvParseError';
   /** What is wrong in the document. */
   readonly reason: 'unclosedQuote' | 'unexpectedQuote' | 'columnCountMismatch' | 'duplicateHeader' | 'emptyHeader' | 'invalidEncoding';
-  /** Physical line of the error, from 1; `0` for `invalidEncoding`, which has no position. */
+  /** Physical line of the error, from 1, or `0` for `invalidEncoding`, which has no position. */
   readonly line: number;
-  /** Cell of the row, from 1; `0` for `invalidEncoding`, which has no position. */
+  /** Cell of the row, from 1, or `0` for `invalidEncoding`, which has no position. */
   readonly column: number;
 
   constructor(

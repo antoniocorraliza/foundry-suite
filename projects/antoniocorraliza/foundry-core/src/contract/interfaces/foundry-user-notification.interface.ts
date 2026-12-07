@@ -3,7 +3,7 @@ import type { FoundryNotificationSeverity } from '../types/foundry-notification-
 /** Notification for the user, with every text in plain text. */
 export interface FoundryUserNotification {
   readonly severity: FoundryNotificationSeverity;
-  /** Short and on one line; an empty text shows no title. */
+  /** Short and on one line. An empty text shows no title. */
   readonly title: string;
   /** Plain text whose line breaks are shown as line breaks. */
   readonly message: string;

@@ -62,8 +62,13 @@ export function createUtilsProjects(environment: TestEnvironment): Array<TestPro
         `${UTILS_DIRECTORY}/${DOM_SPECS}`,
         `${SMOKE_DIRECTORY}/timezone-browser.smoke.spec.ts`,
       ],
-      // The walks prove nothing new about an engine; the Node-only specs read data that each engine updates
-      exclude: [EXHAUSTIVE_SPECS, NODE_ONLY_SPECS, ...otherEnvironmentSpecs],
+      exclude: [
+        // Exhaustive walks prove nothing new about an engine
+        EXHAUSTIVE_SPECS,
+        // The Node-only specs read data that each engine updates
+        NODE_ONLY_SPECS,
+        ...otherEnvironmentSpecs,
+      ],
     }),
   ];
 }

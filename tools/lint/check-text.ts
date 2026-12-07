@@ -23,6 +23,7 @@ import { findLibraryCommentProblems } from './functions/find-library-comment-pro
 import { findNameOnlyJsdocProblems } from './functions/find-name-only-jsdoc-problems.function.ts';
 import { findOverloadSpacingProblems } from './functions/find-overload-spacing-problems.function.ts';
 import { findRepeatedSpecHelpers } from './functions/find-repeated-spec-helpers.function.ts';
+import { findSemicolonCommentProblems } from './functions/find-semicolon-comment-problems.function.ts';
 import { findSignatureProblems } from './functions/find-signature-problems.function.ts';
 import { findSingleCaseTableProblems } from './functions/find-single-case-table-problems.function.ts';
 import { findTemplateJsdocProblems } from './functions/find-template-jsdoc-problems.function.ts';
@@ -31,12 +32,11 @@ import { findTextProblems } from './functions/find-text-problems.function.ts';
 import { findThrowsProblems } from './functions/find-throws-problems.function.ts';
 import { findToolCommentProblems } from './functions/find-tool-comment-problems.function.ts';
 
-// The index lists a deleted file until the deletion is committed
 function listRepositoryFiles(): Array<string> {
   const output: string = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' });
-  return output
-    .split('\n')
-    .filter((path) => CHECKED_FILE.test(path) && !LOCKFILE.test(path) && !SKIPPED_FILES.has(path) && existsSync(path));
+  const paths: Array<string> = output.split('\n');
+  // The index lists a deleted file until the deletion is committed
+  return paths.filter((path) => CHECKED_FILE.test(path) && !LOCKFILE.test(path) && !SKIPPED_FILES.has(path) && existsSync(path));
 }
 
 function main(): number {
@@ -61,7 +61,7 @@ function main(): number {
     }
     if (LIBRARY_TEMPLATE_FILE.test(path) || LIBRARY_COMPONENT_STYLE_FILE.test(path)) problems.push(...findClassNameProblems(path, text));
     if (LIBRARY_TYPESCRIPT_FILE.test(path)) problems.push(...findLibraryCommentProblems(path, text));
-    problems.push(...findToolCommentProblems(path, text));
+    problems.push(...findToolCommentProblems(path, text), ...findSemicolonCommentProblems(path, text));
     if (LIBRARY_TYPESCRIPT_FILE.test(path) && !SPEC_FILE.test(path)) problems.push(...findThrowsProblems(path, text));
     if (LIBRARY_CODE_FILE.test(path)) problems.push(...findNameOnlyJsdocProblems(path, text));
     if (LIBRARY_DEFINITION_FILE.test(path)) problems.push(...findTemplateJsdocProblems(path, text));

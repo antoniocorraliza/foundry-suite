@@ -15,9 +15,9 @@ function filterBrowsersToRun(browsers: ReadonlyArray<TestBrowser>, environment: 
   return browsers.filter((browser) => environment.browsers.includes(browser) && (!environment.isCoverageEnabled || browser === 'chromium'));
 }
 
-// Vitest rejects a browser project without instances
 export function createBrowserProjects(options: BrowserProjectOptions): Array<TestProjectInlineConfiguration> {
   const browsers: ReadonlyArray<TestBrowser> = filterBrowsersToRun(options.browsers ?? TEST_BROWSERS, options.environment);
+  // Vitest rejects a browser project without instances
   if (browsers.length === 0) return [];
   const timeZones: ReadonlyArray<string> | undefined = options.timeZones;
   // Each time zone needs its own browser context

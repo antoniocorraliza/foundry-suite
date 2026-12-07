@@ -3,14 +3,14 @@ import { dirname } from 'node:path';
 import { CONTRACT_COPIES, CORE_CONTRACT_DIRECTORY, UI_PACKAGE_DIRECTORY } from './constants/contract-copies.constant.ts';
 import { createContractCopyPlan } from './functions/create-contract-copy-plan.function.ts';
 import { findContractCopyProblems } from './functions/find-contract-copy-problems.function.ts';
-import { readTypeScriptFiles } from './functions/read-type-script-files.function.ts';
+import { readTypescriptFiles } from './functions/read-typescript-files.function.ts';
 import type { ContractCopyPlan } from './interfaces/contract-copy-plan.interface.ts';
 
 function main(): number {
   const isCheck: boolean = process.argv.includes('--check');
   const plan: ContractCopyPlan = createContractCopyPlan({
     copies: CONTRACT_COPIES,
-    coreFiles: readTypeScriptFiles(CORE_CONTRACT_DIRECTORY),
+    coreFiles: readTypescriptFiles(CORE_CONTRACT_DIRECTORY),
   });
   if (plan.problems.length > 0) {
     plan.problems.forEach((problem) => console.log(problem));
@@ -20,7 +20,7 @@ function main(): number {
   const uiFiles: Map<string, string> = new Map<string, string>(
     readdirSync(UI_PACKAGE_DIRECTORY, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .flatMap((entry) => [...readTypeScriptFiles(`${UI_PACKAGE_DIRECTORY}/${entry.name}/src/contract`)]),
+      .flatMap((entry) => [...readTypescriptFiles(`${UI_PACKAGE_DIRECTORY}/${entry.name}/src/contract`)]),
   );
   const problems: Array<string> = findContractCopyProblems(plan.files, uiFiles);
   if (isCheck) {

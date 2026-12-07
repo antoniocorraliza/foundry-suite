@@ -2,6 +2,6 @@ import type { FoundryUserNotification } from '../contract/interfaces/foundry-use
 
 /** Port that shows notifications to the user. */
 export interface FoundryUserNotifier {
-  /** Shows a notification and returns at once; it never throws. */
+  /** Shows a notification and returns at once. It never throws. */
   notify(notification: FoundryUserNotification): void;
 }

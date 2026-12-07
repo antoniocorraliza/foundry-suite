@@ -15,7 +15,7 @@ function formatCivilDay(year: number, month: number, day: number): string {
 
 /** Calls the visitor for every day from 0001-01-01 to 9999-12-31, in order, as `'YYYY-MM-DD'` with its index and weekday. */
 export function visitCivilDays(visitor: CivilDayVisitor): void {
-  // Day by day on purpose: shared arithmetic would share the mistakes of the code it checks
+  // Shared arithmetic would share the mistakes of the code it checks
   let year: number = 1;
   let month: number = 1;
   let day: number = 1;

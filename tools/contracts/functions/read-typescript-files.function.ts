@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 
-export function readTypeScriptFiles(directory: string): Map<string, string> {
+export function readTypescriptFiles(directory: string): Map<string, string> {
   if (!existsSync(directory)) return new Map<string, string>();
   const paths: Array<string> = readdirSync(directory, { recursive: true, encoding: 'utf8' })
     .map((path) => posix.join(directory, path.split('\\').join('/')))

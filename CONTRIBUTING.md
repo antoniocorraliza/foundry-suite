@@ -45,13 +45,23 @@ This applies to `tools/` and the configuration, where a comment is a fragment th
 // The rules are described in tools/packages/README.md
 ```
 
+No semicolon in a JSDoc, anywhere, or in a comment of `tools/`, `.github/`, `contract-tests/` and the configuration: write two sentences, or join them with a comma. Code inside backticks and the `@example` line keep theirs, and so does the code itself.
+
+```ts
+// Yes
+/** Format of the text, `'iso'` by default. */
+
+// No
+/** Format of the text; `'iso'` by default. */
+```
+
 In the libraries (`projects/`, spec files included) there are no comments other than JSDoc. The reason for a decision that the code does not show is protected by a test that fails if someone changes it, and it is explained in the pull request. Templates and style sheets have no comments either. Only these are allowed, because they are not explanations:
 
 - the class section markers (`// ACTIONS`...);
 - `/* @__PURE__ */`;
 - `// eslint-disable-next-line` and `// @ts-expect-error`, only when they are needed, with the reason in the directive itself: `// eslint-disable-next-line no-console -- the warning is the output`, `// @ts-expect-error the second argument is missing on purpose`.
 
-Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript, JavaScript, JSON and YAML (directives, section markers, `/* @__PURE__ */`, JSDoc and the versions of pinned actions do not count); whether it names a trap, the review. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
+Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript, JavaScript, JSON and YAML (directives, section markers, `/* @__PURE__ */`, JSDoc and the versions of pinned actions do not count); whether it names a trap, the review. `tools/lint/check-text.ts` also rejects a semicolon outside backticks and the `@example` line, in any JSDoc and in those comments. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
 
 ### 2b. JSDoc of the public API
 
@@ -113,7 +123,7 @@ No work blocks, decision numbers, review codes or paths to internal notes. Write
 
 ```ts
 // Yes
-// V8 coverage only works in Chromium.
+// V8 coverage only works in Chromium
 
 // No
 // V8 coverage only works in Chromium (PF-INF3, decision 32).
@@ -172,7 +182,7 @@ remove(key: string): void {}
 clear(): void {}
 ```
 
-An Angular lifecycle hook (`ngOnInit`, `ngOnChanges`, `ngOnDestroy`...) runs no code of its own: it only calls methods of the class, and each method goes in the section that fits what it does.
+An Angular lifecycle hook (`ngOnInit`, `ngOnChanges`, `ngOnDestroy`...) runs no code of its own: it only calls methods of the class, and each method goes in the section that fits what it does. The constructor and `effect()` are outside this rule.
 
 ```ts
 // LIFECYCLE HOOKS
@@ -246,7 +256,7 @@ function findItem(id: string): Item | undefined {
 }
 ```
 
-More than two booleans in the parameters of internal code become an object with an interface; the public signatures of the libraries follow their design. Internal code reads the first item of an array with `.at(0) ?? null`, not `[0]`; the arrays that come from an app are still read by descriptor.
+More than two booleans in the parameters of internal code become an object with an interface; the public signatures of the libraries follow their design. Internal code reads the first item of an array with `.at(0) ?? null`, not `[0]`; the arrays that come from an app are still read by descriptor. Code written before these two rules is not swept: they apply to new code and to the files that a pull request touches.
 
 ```ts
 // Yes
@@ -462,7 +472,7 @@ Each file is named after the one name it exports, in kebab-case, without the `ɵ
 
 A piece with an error class keeps it in `errors/`, like the HTTP client of Core: `src/errors/foundry-api.error.ts`.
 
-The port types that Core shares with UI are the exception: they live in a `contract/` folder of Core and of each entry of UI that implements a port, with the folders of this rule inside (see Exceptions).
+The types that the ports of Core share with UI are the exception: they live in a `contract/` folder of Core and of each entry of UI that implements a port, with the folders of this rule inside (see Exceptions).
 
 An error class always assigns its `name` as a literal, because that value is what survives minification, and declares it with the literal type. A class with subclasses and the JSDoc of that `name` are exceptions (see Exceptions).
 
@@ -564,7 +574,7 @@ private readonly items: Array<Item> = [];
 readonly #items: Array<Item> = [];
 ```
 
-Checked by: ESLint `no-restricted-syntax` (top-level constants whose value is a function; `for...of` and `for...in` loops without `await`, `break` or `return` inside; any `#` name). A `return` or `break` inside a nested callback also lets a loop through: review. `tools/lint/check-text.ts` reports a private top-level function after the exported one, in every TypeScript file that is not a spec.
+Checked by: ESLint `no-restricted-syntax` (top-level constants whose value is a function; `for...of` and `for...in` loops without `await`, `break` or `return` inside; any `#` name). A `return` or `break` inside a nested callback also lets a loop through: review. Nothing written just in case: review. `tools/lint/check-text.ts` reports a private top-level function after the exported one, in every TypeScript file that is not a spec.
 
 ### 16. Angular
 
@@ -659,7 +669,7 @@ Templates and styles:
 <li class="option" [ngClass]="{ 'option--selected': isSelected(item) }" *ngIf="items$ | async">{{ item.label }}</li>
 ```
 
-Checked by: ESLint in `projects/`: `@angular-eslint/prefer-inject`, `no-output-on-prefix`, `prefer-host-metadata-property`, `component-max-inline-declarations` (no inline template or styles), `consistent-component-styles` (`styleUrl`), `template/prefer-control-flow`, `template/no-multi-token-class-key` (one class name per key of `[class]="{ ... }"`), and `no-restricted-syntax` (`@Input()`, `@Output()` and `outputFromObservable()`; a `computed()` whose callback has a block body; `subscribe()` in a `.service.ts`; `takeUntil()` and `takeUntilDestroyed()` without the `DestroyRef`; an error callback in `subscribe()`). `tools/lint/check-text.ts`: a class with `@Component`, `@Directive`, `@Injectable` or `@Pipe` in a file without its suffix (in the whole repository); `ngClass`, `ngStyle` and the `async` pipe in the templates of `projects/`; CSS classes that are not camelCase in templates (`class="..."` and `[class.name]`) and in the style sheets of the components. Review: the `// INJECTORS` and `// HANDLERS` sections, `protected` for what only the template uses, the `on` prefix of the handlers, the subscription inside a named method, `takeUntilDestroyed` when the Observable does not complete, `DestroyRef.onDestroy` for what is not an Observable, the element class plus state classes, the `Wrapper` suffix, the class of the host, tokens for what an app may customize, and a one-line `computed()` that still calculates.
+Checked by: ESLint in `projects/`: `@angular-eslint/prefer-inject`, `no-output-on-prefix`, `prefer-host-metadata-property`, `component-max-inline-declarations` (no inline template or styles), `consistent-component-styles` (`styleUrl`), `inject-at-top`, `template/prefer-control-flow`, `template/no-multi-token-class-key` (one class name per key of `[class]="{ ... }"`), and `no-restricted-syntax` (`@Input()`, `@Output()` and `outputFromObservable()`; a `computed()` whose callback has a block body; `subscribe()` in a `.service.ts`; `takeUntil()` and `takeUntilDestroyed()` without the `DestroyRef`; an error callback in `subscribe()`). `tools/lint/check-text.ts`: a class with `@Component`, `@Directive`, `@Injectable` or `@Pipe` in a file without its suffix (in the whole repository); `ngClass`, `ngStyle` and the `async` pipe in the templates of `projects/`; CSS classes that are not camelCase in templates (`class="..."` and `[class.name]`) and in the style sheets of the components. Review: the `// INJECTORS` and `// HANDLERS` sections, `protected` for what only the template uses, the `on` prefix of the handlers, the subscription inside a named method, `takeUntilDestroyed` when the Observable does not complete, `DestroyRef.onDestroy` for what is not an Observable, the element class plus state classes, the `Wrapper` suffix, the class of the host, tokens for what an app may customize, and a one-line `computed()` that still calculates.
 
 ### 17. Options of the library functions
 
@@ -786,14 +796,14 @@ Checked by: ESLint and `tools/lint/check-text.ts` skip the exported declarations
 
 ### The port types of Core and their copies in UI
 
-The types of the ports of Core (`FoundryUserNotifier`, `FoundryDialogPresenter` and the types they use) live in `foundry-core/src/contract/`, and each entry of UI that implements a port keeps a copy of them in its own `src/contract/` (`notification/`, `dialog/`), at the same paths and byte for byte. Inside `contract/`, files follow rule 13; the folder marks what is copied, so the files of UI under it are never edited by hand. `FoundryDialogDataOption` and `FoundryDialogReferenceCheck` are exported only from their own file, yet they are public API written as the design fixes them, inline object types included, because they appear in the published `.d.ts`. Why: UI does not import Core, and TypeScript only treats two conditional types from different packages as the same when the text after each `extends` is identical.
+The types that the ports of Core use (`FoundryUserNotification`, `FoundryDialogOpenOptions`, `FoundryDialogHandle`...) live in `foundry-core/src/contract/`, and each entry of UI that implements a port keeps a copy of them in its own `src/contract/` (`notification/`, `dialog/`), at the same paths and byte for byte. The ports themselves, `FoundryUserNotifier` and `FoundryDialogPresenter`, stay in `foundry-core/src/interfaces/` and are not copied. Inside `contract/`, files follow rule 13; the folder marks what is copied, so the files of UI under it are never edited by hand. `FoundryDialogDataOption` and `FoundryDialogReferenceCheck` are exported only from their own file, yet they are public API written as the design fixes them, inline object types included, because they appear in the published `.d.ts`. Why: UI does not import Core, and TypeScript only treats two conditional types from different packages as the same when the text after each `extends` is identical.
 
 ```
 projects/antoniocorraliza/foundry-core/src/contract/types/foundry-dialog-data-of.type.ts
 projects/antoniocorraliza/foundry-ui/dialog/src/contract/types/foundry-dialog-data-of.type.ts   (copy)
 ```
 
-Checked by: `npm run contracts:check`, inside `npm run lint`, compares each copy with its Core file and rejects an import of anything but `@angular/core`, `rxjs` or another port type of the same entry; `npm run contracts:update` rewrites the copies. ESLint lets a port type leave `_Read` unused (`infer _Read, infer Value` reads an input). `npm run test:contracts` compiles them as an app would. How to add or change a port type: `tools/contracts/README.md`.
+Checked by: `npm run contracts:check`, inside `npm run lint`, compares each copy with its Core file and rejects an import of anything but `@angular/core`, `rxjs` or another port type of the same entry; `npm run contracts:update` rewrites the copies. ESLint lets a port type leave `_Read` unused (`infer _Read, infer Value` reads an input), only in `projects/**/src/contract/**`. `npm run test:contracts` compiles them as an app would. How to add or change a port type: `tools/contracts/README.md`.
 
 ### Options with their own reader
 
@@ -908,7 +918,7 @@ Three kinds of function keep a name that does not start with a verb: `main()` of
 export function deepClone<T>(value: T): T {}
 ```
 
-Checked by: the exception list `FUNCTION_NAME_EXCEPTIONS` in `eslint.config.mjs`. A public name of a later design that does not start with a verb is added there with its block.
+Checked by: the exception list `FUNCTION_NAME_EXCEPTIONS` in `eslint.config.mjs`. A public name of a later design that does not start with a verb is added there in the pull request that adds the name.
 
 ### Imports of the spec helpers
 
@@ -947,4 +957,4 @@ Checked by: the directive and its reason; the review checks the format.
 
 The components in `tools/size/app/` stand for an application that uses `NgClass` and subscribes in the component, and the Angular rules do not check them. Why: the designs fix how the size of an entry is measured, against an application that already uses the router, `HttpClient`, `@for`, `ngClass` and RxJS (with reactive forms for the form entries); a probe written with our rules would no longer be that application. Their files, class sections and template in its own file still follow rules 5 and 13.
 
-Checked by: the Angular rules of ESLint only cover `projects/`.
+Checked by: the Angular rules of ESLint only cover `projects/`; `tools/lint/check-text.ts` checks their class sections.

@@ -4,7 +4,6 @@ import { SETUP_DIRECTORY } from '../constants/test-paths.constant.ts';
 import type { AngularNodeProjectOptions } from '../interfaces/angular-node-project-options.interface.ts';
 import { createAngularPlugin } from './create-angular-plugin.function.ts';
 
-// The zone.js setup patches the global describe and it: `globals: true`
 export function createAngularNodeProject(options: AngularNodeProjectOptions): TestProjectInlineConfiguration {
   return {
     plugins: [createAngularPlugin()],
@@ -12,6 +11,7 @@ export function createAngularNodeProject(options: AngularNodeProjectOptions): Te
     test: {
       name: options.name,
       environment: 'jsdom',
+      // The zone.js setup patches the global describe and it
       globals: true,
       setupFiles: [`${SETUP_DIRECTORY}/angular-${options.changeDetection}.ts`],
       include: [...options.include],

@@ -16,7 +16,7 @@ function findWeekdayOfRegion(region: string | null): FoundryWeekday {
 }
 
 /**
- * Returns the first day of the week of a language tag, from a CLDR table that does not depend on the engine; Monday when the region is unknown.
+ * Returns the first day of the week of a language tag, from a CLDR table that does not depend on the engine, or Monday when the region is unknown.
  * @throws {RangeError} When the language tag is invalid.
  * @throws {TypeError} When the language tag is not a string.
  */

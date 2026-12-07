@@ -4,10 +4,10 @@ export interface FoundryConfirmationOptions {
   readonly title: string;
   readonly message?: string;
   readonly detail?: string;
-  /** Text of the confirm button; without it, the implementation uses its own translatable text. */
+  /** Text of the confirm button. Without it, the implementation uses its own translatable text. */
   readonly confirmLabel?: string;
-  /** Text of the cancel button; without it, the implementation uses its own translatable text. */
+  /** Text of the cancel button. Without it, the implementation uses its own translatable text. */
   readonly cancelLabel?: string;
-  /** `danger` marks a destructive action: the implementation marks it visually and moves the focus to cancel. */
+  /** `danger` is for a destructive action: the implementation highlights it and moves the focus to cancel. */
   readonly tone?: 'neutral' | 'danger';
 }
