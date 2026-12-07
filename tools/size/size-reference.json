@@ -2,47 +2,47 @@
   "core (root)": {
     "angular": {
       "raw": 12,
-      "gzip": 17
+      "gzip": 14
     }
   },
   "core/configuration": {
     "angular": {
       "raw": 12,
-      "gzip": 17
+      "gzip": 14
     }
   },
   "core: every entry": {
     "angular": {
       "raw": 25,
-      "gzip": 22
+      "gzip": 11
     }
   },
   "ui (root)": {
     "angular": {
       "raw": 12,
-      "gzip": 29
+      "gzip": 17
     }
   },
   "ui/icon": {
     "angular": {
       "raw": 12,
-      "gzip": 29
+      "gzip": 17
     }
   },
   "ui: every entry": {
     "angular": {
       "raw": 25,
-      "gzip": 25
+      "gzip": 5
     }
   },
   "utils (root)": {
     "esbuild": {
-      "raw": 6212,
-      "gzip": 2092
+      "raw": 6204,
+      "gzip": 2083
     },
     "rollup": {
-      "raw": 5886,
-      "gzip": 1965
+      "raw": 5887,
+      "gzip": 1962
     }
   },
   "utils/browser": {
@@ -51,74 +51,74 @@
       "gzip": 711
     },
     "rollup": {
-      "raw": 1406,
-      "gzip": 657
+      "raw": 1416,
+      "gzip": 660
     }
   },
   "utils/case": {
     "esbuild": {
-      "raw": 3841,
-      "gzip": 1607
+      "raw": 3817,
+      "gzip": 1597
     },
     "rollup": {
-      "raw": 3728,
+      "raw": 3735,
       "gzip": 1514
     }
   },
   "utils/case: toCamelCaseKeys": {
     "esbuild": {
-      "raw": 3243,
-      "gzip": 1406
+      "raw": 3219,
+      "gzip": 1394
     },
     "rollup": {
-      "raw": 3215,
-      "gzip": 1354
+      "raw": 3222,
+      "gzip": 1355
     }
   },
   "utils/csv": {
     "esbuild": {
-      "raw": 15640,
-      "gzip": 5517
+      "raw": 15598,
+      "gzip": 5483
     },
     "rollup": {
-      "raw": 15169,
-      "gzip": 5255
+      "raw": 15159,
+      "gzip": 5257
     }
   },
   "utils/csv: parseCsv": {
     "esbuild": {
-      "raw": 5342,
-      "gzip": 2224
+      "raw": 5318,
+      "gzip": 2198
     },
     "rollup": {
-      "raw": 5262,
-      "gzip": 2115
+      "raw": 5268,
+      "gzip": 2118
     }
   },
   "utils/csv: toCsv": {
     "esbuild": {
-      "raw": 9574,
-      "gzip": 3399
+      "raw": 9546,
+      "gzip": 3377
     },
     "rollup": {
-      "raw": 9157,
-      "gzip": 3206
+      "raw": 9149,
+      "gzip": 3203
     }
   },
   "utils/date": {
     "esbuild": {
-      "raw": 18680,
-      "gzip": 6007
+      "raw": 18649,
+      "gzip": 5981
     },
     "rollup": {
-      "raw": 18244,
-      "gzip": 5815
+      "raw": 18235,
+      "gzip": 5806
     }
   },
   "utils/date: addCalendarDays + compareCalendarDays + formatCalendarDay": {
     "esbuild": {
-      "raw": 2874,
-      "gzip": 1274
+      "raw": 2870,
+      "gzip": 1261
     },
     "rollup": {
       "raw": 2771,
@@ -127,8 +127,8 @@
   },
   "utils/date: getFirstDayOfWeek": {
     "esbuild": {
-      "raw": 1288,
-      "gzip": 780
+      "raw": 1276,
+      "gzip": 770
     },
     "rollup": {
       "raw": 1196,
@@ -137,71 +137,71 @@
   },
   "utils/date: parseCalendarDay": {
     "esbuild": {
-      "raw": 4857,
-      "gzip": 1969
+      "raw": 4850,
+      "gzip": 1948
     },
     "rollup": {
-      "raw": 4783,
-      "gzip": 1907
+      "raw": 4769,
+      "gzip": 1902
     }
   },
   "utils/date: parseDate": {
     "esbuild": {
-      "raw": 6816,
-      "gzip": 2611
+      "raw": 6799,
+      "gzip": 2592
     },
     "rollup": {
-      "raw": 6760,
-      "gzip": 2571
+      "raw": 6748,
+      "gzip": 2559
     }
   },
   "utils/date: parseDate + formatDate": {
     "esbuild": {
-      "raw": 8545,
-      "gzip": 3065
+      "raw": 8533,
+      "gzip": 3047
     },
     "rollup": {
-      "raw": 8476,
-      "gzip": 3025
+      "raw": 8466,
+      "gzip": 3009
     }
   },
   "utils/date: parseLocalDateTime + localDateTimeToDate": {
     "esbuild": {
-      "raw": 5809,
-      "gzip": 2333
+      "raw": 5785,
+      "gzip": 2315
     },
     "rollup": {
-      "raw": 5706,
-      "gzip": 2247
+      "raw": 5702,
+      "gzip": 2243
     }
   },
   "utils/form-data": {
     "esbuild": {
       "raw": 3387,
-      "gzip": 1275
+      "gzip": 1276
     },
     "rollup": {
-      "raw": 3308,
-      "gzip": 1229
+      "raw": 3304,
+      "gzip": 1226
     }
   },
   "utils/hash": {
     "esbuild": {
       "raw": 1554,
-      "gzip": 730
+      "gzip": 726
     },
     "rollup": {
-      "raw": 1475,
-      "gzip": 688
+      "raw": 1481,
+      "gzip": 690
     }
   },
   "utils/number": {
     "esbuild": {
-      "raw": 7140,
-      "gzip": 2497
+      "raw": 7120,
+      "gzip": 2478
     },
     "rollup": {
-      "raw": 7005,
+      "raw": 6993,
       "gzip": 2428
     }
   },
@@ -221,14 +221,14 @@
       "gzip": 877
     },
     "rollup": {
-      "raw": 1930,
-      "gzip": 884
+      "raw": 1918,
+      "gzip": 880
     }
   },
   "utils/number: roundToDecimals": {
     "esbuild": {
-      "raw": 1576,
-      "gzip": 751
+      "raw": 1558,
+      "gzip": 737
     },
     "rollup": {
       "raw": 1563,
@@ -237,32 +237,32 @@
   },
   "utils/object": {
     "esbuild": {
-      "raw": 13485,
-      "gzip": 4368
+      "raw": 13462,
+      "gzip": 4345
     },
     "rollup": {
-      "raw": 13279,
-      "gzip": 4192
+      "raw": 13286,
+      "gzip": 4190
     }
   },
   "utils/object: isDeepEqual": {
     "esbuild": {
-      "raw": 3538,
-      "gzip": 1292
+      "raw": 3530,
+      "gzip": 1288
     },
     "rollup": {
-      "raw": 3497,
-      "gzip": 1252
+      "raw": 3493,
+      "gzip": 1249
     }
   },
   "utils/random": {
     "esbuild": {
-      "raw": 2443,
-      "gzip": 1172
+      "raw": 2438,
+      "gzip": 1168
     },
     "rollup": {
       "raw": 2352,
-      "gzip": 1097
+      "gzip": 1094
     }
   },
   "utils/text": {
@@ -287,32 +287,32 @@
   },
   "utils/timing": {
     "esbuild": {
-      "raw": 1569,
-      "gzip": 754
+      "raw": 1578,
+      "gzip": 755
     },
     "rollup": {
-      "raw": 1491,
-      "gzip": 720
+      "raw": 1481,
+      "gzip": 712
     }
   },
   "utils/validation": {
     "esbuild": {
-      "raw": 8807,
-      "gzip": 3117
+      "raw": 8793,
+      "gzip": 3113
     },
     "rollup": {
-      "raw": 8538,
-      "gzip": 3055
+      "raw": 8522,
+      "gzip": 3046
     }
   },
   "utils: every entry": {
     "esbuild": {
-      "raw": 62283,
-      "gzip": 19767
+      "raw": 62138,
+      "gzip": 19656
     },
     "rollup": {
-      "raw": 61449,
-      "gzip": 18870
+      "raw": 61400,
+      "gzip": 18829
     }
   }
 }
