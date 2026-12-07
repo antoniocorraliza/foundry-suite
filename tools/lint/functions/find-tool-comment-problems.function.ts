@@ -3,17 +3,22 @@ import {
   ACTION_VERSION_COMMENT,
   PURE_ANNOTATION,
   SECTION_MARKER_COMMENT,
+  SECTION_MARKERS,
   TOOL_DIRECTIVE_COMMENT,
 } from '../constants/comment-patterns.constant.ts';
 import { TOOL_COMMENT_FILE } from '../constants/file-patterns.constant.ts';
 import { PERIOD_PROBLEM, SEVERAL_LINES_PROBLEM } from '../constants/tool-comment-problems.constant.ts';
 import type { ToolComment } from '../interfaces/tool-comment.interface.ts';
+import type { ClassSection } from '../types/class-section.type.ts';
+
+function isSectionMarker(comment: string): boolean {
+  const marker: string | null = SECTION_MARKER_COMMENT.exec(comment)?.[1] ?? null;
+  return marker !== null && SECTION_MARKERS.includes(marker as ClassSection);
+}
 
 function isExplainingComment(comment: string): boolean {
-  if (comment.startsWith('/**') && comment !== '/**/') return false;
-  return ![PURE_ANNOTATION, SECTION_MARKER_COMMENT, TOOL_DIRECTIVE_COMMENT, ACTION_VERSION_COMMENT].some((pattern) =>
-    pattern.test(comment),
-  );
+  if (comment.startsWith('/**') || isSectionMarker(comment)) return false;
+  return ![PURE_ANNOTATION, TOOL_DIRECTIVE_COMMENT, ACTION_VERSION_COMMENT].some((pattern) => pattern.test(comment));
 }
 
 function isFollowedBy(comment: ToolComment, next: ToolComment | undefined): boolean {
@@ -23,10 +28,10 @@ function isFollowedBy(comment: ToolComment, next: ToolComment | undefined): bool
 
 function findYamlCommentStart(line: string): number {
   let quote: string | null = null;
-  for (const [index, character] of [...line].entries()) {
+  for (const [index, character] of line.split('').entries()) {
     if (quote !== null) {
       if (character === quote) quote = null;
-    } else if (character === "'" || character === '"') quote = character;
+    } else if ((character === "'" || character === '"') && (index === 0 || /[\s:[{,]/.test(line[index - 1] ?? ''))) quote = character;
     else if (character === '#' && (index === 0 || /\s/.test(line[index - 1] ?? ''))) return index;
   }
   return -1;

@@ -854,12 +854,25 @@ describe('boolean parameters', () => {
     );
   });
 
+  it('rejects a third boolean with a default value, in a union with null, in a function type or as a parameter property', async () => {
+    const code: string = [
+      'export function runProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean = false): void {}',
+      'export function readProbe(isQuiet: boolean | null, hasColor: null | boolean, canRetry: boolean | null): void {}',
+      'export function useProbe(run: (isQuiet: boolean, hasColor: boolean, canRetry: boolean) => void): void {}',
+      'export class Probe {',
+      '  constructor(private readonly isQuiet: boolean, private readonly hasColor: boolean, private readonly canRetry: boolean) {}',
+      '}',
+      '',
+    ].join('\n');
+    expect(await findMessageLines(code, 'tools/probe/probe.ts', message)).toEqual([1, 2, 3, 5]);
+  });
+
   it('leaves the public signatures of the libraries to their design', async () => {
     const code: string = [
       '/**',
       ' * Reads the probe.',
       ' */',
-      'export function readProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean): void {}',
+      'export function readProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean = false): void {}',
       '',
     ].join('\n');
     expect(await findMessageLines(code, 'projects/antoniocorraliza/foundry-utils/src/functions/read-probe.function.ts', message)).toEqual(

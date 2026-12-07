@@ -54,6 +54,29 @@ describe('findToolCommentProblems', () => {
     ]);
   });
 
+  it('checks a comment in capitals that is not a class section and a version-like comment that is a sentence', () => {
+    const text: string = ['// TODO REMOVE AFTER THE RELEASE.', 'export class Probe {', '  // ACTIONS', '}', ''].join('\n');
+    expect(findToolCommentProblems('tools/probe/probe.ts', text)).toEqual([
+      'tools/probe/probe.ts:1: tool comment ends in a period: write a fragment that names the trap',
+    ]);
+    expect(findToolCommentProblems('.github/workflows/ci-fast.yml', '# v2 of the cache is broken.\n')).toEqual([
+      '.github/workflows/ci-fast.yml:1: tool comment ends in a period: write a fragment that names the trap',
+    ]);
+  });
+
+  it('finds a YAML comment after an apostrophe inside a word', () => {
+    const text: string = ["name: Antonio's job # the title stays out of the script.", "run: echo 'it is # not a comment'", ''].join('\n');
+    expect(findToolCommentProblems('.github/workflows/ci-fast.yml', text)).toEqual([
+      '.github/workflows/ci-fast.yml:1: tool comment ends in a period: write a fragment that names the trap',
+    ]);
+  });
+
+  it('checks the comments of CommonJS and ES module TypeScript files', () => {
+    expect(findToolCommentProblems('tools/typescript-smoke/src/consumer.cts', '// A sentence.\n')).toEqual([
+      'tools/typescript-smoke/src/consumer.cts:1: tool comment ends in a period: write a fragment that names the trap',
+    ]);
+  });
+
   it('checks the comments of JSON files with comments', () => {
     const text: string = '/* The Angular plugin of Vitest compiles with this file, so it must not set noEmit. */\n{}\n';
     expect(findToolCommentProblems('tsconfig.spec.json', text)).toEqual([

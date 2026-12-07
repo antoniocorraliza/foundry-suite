@@ -218,8 +218,18 @@ const NULL_SELECTORS = NULL_RULES.map(({ selector }) => ({ selector, message: NU
 const LIBRARY_NULL_SELECTORS = NULL_RULES.flatMap(({ selector, subject }) =>
   selectInternalCode(selector, subject).map((internalSelector) => ({ selector: internalSelector, message: NULL_MESSAGE })),
 );
-const BOOLEAN_PARAMETER = "Identifier[typeAnnotation.typeAnnotation.type='TSBooleanKeyword']";
-const THIRD_BOOLEAN_PARAMETER = `:matches(:function, TSMethodSignature, TSDeclareFunction) > ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER}`;
+const BOOLEAN_TYPE_PATHS = [
+  'typeAnnotation.typeAnnotation.type',
+  'typeAnnotation.typeAnnotation.types.0.type',
+  'typeAnnotation.typeAnnotation.types.1.type',
+];
+const PARAMETER_KINDS = [
+  ['Identifier', ''],
+  ['AssignmentPattern', 'left.'],
+  ['TSParameterProperty', 'parameter.'],
+];
+const BOOLEAN_PARAMETER = `:matches(${PARAMETER_KINDS.flatMap(([kind, prefix]) => BOOLEAN_TYPE_PATHS.map((path) => `${kind}[${prefix}${path}='TSBooleanKeyword']`)).join(', ')})`;
+const THIRD_BOOLEAN_PARAMETER = `:matches(:function, TSMethodSignature, TSDeclareFunction, TSFunctionType) > ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER}`;
 const BOOLEAN_PARAMETERS_MESSAGE = 'More than two booleans go in an object with an interface (CONTRIBUTING.md).';
 const GENERAL_SELECTORS = [
   ...COMMON_SELECTORS,
@@ -274,7 +284,7 @@ const LIBRARY_GENERAL_SELECTORS = [
   ...LIBRARY_NULL_SELECTORS,
   ...SUBJECT_SELECTORS,
   ...ANGULAR_SELECTORS,
-  ...forbid(selectInternalCode(THIRD_BOOLEAN_PARAMETER, 'Identifier'), BOOLEAN_PARAMETERS_MESSAGE),
+  ...forbid(selectInternalCode(THIRD_BOOLEAN_PARAMETER, '*'), BOOLEAN_PARAMETERS_MESSAGE),
 ];
 const TEST_SELECTORS = [...COMMON_SELECTORS, ...NAMING_SELECTORS];
 const TOKEN_CLASSES = '/^(?:InjectionToken|HttpContextToken)$/';
