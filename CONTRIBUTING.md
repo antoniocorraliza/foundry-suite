@@ -61,7 +61,7 @@ In the libraries (`projects/`, spec files included) there are no comments other 
 - `/* @__PURE__ */`;
 - `// eslint-disable-next-line` and `// @ts-expect-error`, only when they are needed, with the reason in the directive itself: `// eslint-disable-next-line no-console -- the warning is the output`, `// @ts-expect-error the second argument is missing on purpose`.
 
-Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript, JavaScript, JSON and YAML (directives, section markers, `/* @__PURE__ */`, JSDoc and the versions of pinned actions do not count); whether it names a trap, the review. `tools/lint/check-text.ts` also rejects a semicolon outside backticks and the `@example` line, in any JSDoc and in those comments. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
+Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript (also `.cts` and `.mts`), JavaScript, JSON and YAML (directives, the section markers of the table of rule 5, `/* @__PURE__ */`, JSDoc and the exact versions of pinned actions, `# v7.0.1`, do not count); whether it names a trap, the review. `tools/lint/check-text.ts` also rejects a semicolon outside backticks and the `@example` line, in any JSDoc and in those comments. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
 
 ### 2b. JSDoc of the public API
 
@@ -267,7 +267,7 @@ const first: Item | null = items.at(0) ?? null;
 function createProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean): Probe {}
 ```
 
-Checked by: ESLint `no-restricted-syntax` rejects a third boolean parameter in `tools/` and in the internal code of the libraries; `.at(0)`, the review. ESLint `@typescript-eslint/typedef`, `explicit-function-return-type`, `array-type`, `consistent-generic-constructors` and `consistent-type-definitions`; `no-restricted-syntax` rejects `undefined` written as a value (outside a comparison) and in the return type of a function, a method or a function type; in `constants/`, `no-restricted-syntax` accepts a constant without a type only when it ends in `as const`.
+Checked by: ESLint `no-restricted-syntax` rejects a third boolean parameter in `tools/` and in the internal code of the libraries, also with a default value, in a union (`boolean | null`), in a function type or as a constructor parameter property; `.at(0)`, the review. ESLint `@typescript-eslint/typedef`, `explicit-function-return-type`, `array-type`, `consistent-generic-constructors` and `consistent-type-definitions`; `no-restricted-syntax` rejects `undefined` written as a value (outside a comparison) and in the return type of a function, a method or a function type; in `constants/`, `no-restricted-syntax` accepts a constant without a type only when it ends in `as const`.
 
 ### 7. Names
 

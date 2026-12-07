@@ -191,14 +191,14 @@ expectType<Equal<FoundryDialogInvalidReferenceInput, UiInvalidReferenceInput>>()
 expectType<SameCopy<EditTicketDialog>>();
 expectType<SameCopy<OptionalDataDialog>>();
 expectType<SameCopy<DecoratorDialog>>();
-expectType<SameCopy<InfoDialog>>();
-expectType<SameCopy<BrokenReferenceDialog>>();
-expectType<SameCopy<TransformDialog>>();
 expectType<SameCopy<RequiredDecoratorDialog>>();
+expectType<SameCopy<InfoDialog>>();
 expectType<SameCopy<OtherMembersDialog>>();
+expectType<SameCopy<BrokenReferenceDialog>>();
 expectType<SameCopy<DefaultDataDialog>>();
 expectType<SameCopy<OptionalByUndefinedDialog>>();
 expectType<SameCopy<PlainPropertyDialog>>();
+expectType<SameCopy<TransformDialog>>();
 expectType<SameCopy<ModelDialog>>();
 expectType<SameCopy<ProtectedInputDialog>>();
 expectType<SameCopy<OptionalReferenceDialog>>();

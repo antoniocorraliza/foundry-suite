@@ -3,12 +3,8 @@ import { createControlValidator, isDniOrNie, isUuid } from '@antoniocorraliza/fo
 
 declare const control: AbstractControl;
 
-const dniValidator: ValidatorFn = createControlValidator(isDniOrNie, 'dni');
-const validators: Array<ValidatorFn> = [dniValidator, createControlValidator(isUuid, 'uuid')];
-const errors: ValidationErrors | null = createControlValidator(isDniOrNie, 'dni')(control);
-
-validators.push(dniValidator);
-console.log(errors);
+[createControlValidator(isDniOrNie, 'dni'), createControlValidator(isUuid, 'uuid')] satisfies Array<ValidatorFn>;
+createControlValidator(isDniOrNie, 'dni')(control) satisfies ValidationErrors | null;
 
 // @ts-expect-error the error key is a text
 createControlValidator(isDniOrNie, 1);

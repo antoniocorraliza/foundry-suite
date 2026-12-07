@@ -17,7 +17,7 @@ export const SECTION_MARKERS = [
 export const SECTION_MARKER_COMMENT: RegExp = /^\/\/ ([A-Z][A-Z &]*)$/;
 export const TOOL_DIRECTIVE_COMMENT: RegExp = /^\/\/\s*(?:eslint-|@ts-|prettier-ignore)/;
 export const ACTION_VERSION_COMMENT: RegExp = /^# v\d+(?:\.\d+)*$/;
-// A computed type that works as a function of types may start with another verb
+// Computed types may start with Tells or Computes
 export const TEMPLATE_JSDOC_VERBS: ReadonlyArray<string> = [
   'Chooses',
   'Contains',
