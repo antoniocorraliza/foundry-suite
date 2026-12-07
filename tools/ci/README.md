@@ -9,7 +9,7 @@ Both use `.github/actions/setup-workspace` (Node, npm, dependencies and browsers
 
 ## Fast level
 
-Node 24, one job: `npm ci`, commit messages of the branch (`tools/ci/check-commits.ts origin/main..HEAD`), production audit, lint, warm-up, unit tests on Node and Chromium, build, `check:packages`, size of each entry (`npm run size`) and the changelog line of the entries that grew (`npm run size:changelog`).
+Node 24, one job: `npm ci`, commit messages of the branch (`tools/ci/check-commits.ts origin/main..HEAD`), production audit, lint (with the copies of the port types, `npm run contracts:check`), warm-up, unit tests on Node and Chromium, build, `check:packages`, size of each entry (`npm run size`) and the changelog line of the entries that grew (`npm run size:changelog`).
 
 ## Pull request title
 
@@ -24,6 +24,7 @@ Node 24, one job: `npm ci`, commit messages of the branch (`tools/ci/check-commi
 | `Unit - exhaustive date specs - <time zone>` (four jobs)    |  22  | none                                                |     yes      |     yes      |
 | `Smoke - Node 26` (smoke tests, build and `check:packages`) |  26  | none                                                |      no      |     yes      |
 | `Smoke - Utils consumers` (Jest and TypeScript matrix)      |  22  | none                                                |     yes      |     yes      |
+| `Contract tests` (build and `npm run test:contracts`)       |  24  | none                                                |     yes      |     yes      |
 
 Every unit job but the exhaustive ones runs the zone.js and the zoneless projects.
 
