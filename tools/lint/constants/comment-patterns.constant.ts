@@ -3,8 +3,11 @@ export const DIRECTIVE_WITH_REASON: RegExp = /^\/\/ (?:eslint-disable-next-line 
 export const PURE_ANNOTATION: RegExp = /^\/\*\s*[@#]__PURE__\s*\*\/$/;
 export const SECTION_MARKERS = [
   'INJECTORS',
+  'EVENT BINDING',
   'DATA BINDING',
+  'LISTENERS',
   'CONTROL VARIABLES',
+  'DERIVED STATE',
   'LIFECYCLE HOOKS',
   'ACTIONS',
   'HANDLERS',
