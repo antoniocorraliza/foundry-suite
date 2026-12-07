@@ -23,7 +23,19 @@
       "gzip": 17
     }
   },
+  "ui/dialog": {
+    "angular": {
+      "raw": 12,
+      "gzip": 17
+    }
+  },
   "ui/icon": {
+    "angular": {
+      "raw": 12,
+      "gzip": 17
+    }
+  },
+  "ui/notification": {
     "angular": {
       "raw": 12,
       "gzip": 17
@@ -31,8 +43,8 @@
   },
   "ui: every entry": {
     "angular": {
-      "raw": 25,
-      "gzip": 5
+      "raw": 51,
+      "gzip": 29
     }
   },
   "utils (root)": {
