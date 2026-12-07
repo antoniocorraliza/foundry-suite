@@ -32,15 +32,17 @@ Write a comment only if, without it, someone could change the code and break it:
 
 Test: delete it. If nobody could break anything for lack of it, leave it deleted.
 
-This applies to `tools/` and the configuration:
+This applies to `tools/` and the configuration, where a comment is a fragment that names the trap, on one line and without a final period, next to the line it protects:
 
 ```ts
 // Yes
-// ng-packagr adds tslib to dependencies even when nothing imports it.
+// ng-packagr adds tslib to dependencies even when nothing imports it
 
 // No
-// TestBed on Node (jsdom) without zone.js.
-// The rules are described in tools/packages/README.md.
+// ng-packagr adds tslib to dependencies whenever the source manifest does not declare it.
+// That is why this script removes it after each build.
+// TestBed on Node (jsdom) without zone.js
+// The rules are described in tools/packages/README.md
 ```
 
 In the libraries (`projects/`, spec files included) there are no comments other than JSDoc. The reason for a decision that the code does not show is protected by a test that fails if someone changes it, and it is explained in the pull request. Templates and style sheets have no comments either. Only these are allowed, because they are not explanations:
@@ -49,7 +51,7 @@ In the libraries (`projects/`, spec files included) there are no comments other 
 - `/* @__PURE__ */`;
 - `// eslint-disable-next-line` and `// @ts-expect-error`, only when they are needed, with the reason in the directive itself: `// eslint-disable-next-line no-console -- the warning is the output`, `// @ts-expect-error the second argument is missing on purpose`.
 
-Checked by: review in `tools/`; in `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
+Checked by: in `tools/`, `.github/`, `contract-tests/` and the configuration of the root, `tools/lint/check-text.ts` rejects a comment on several lines and one that ends in a period, in TypeScript, JavaScript, JSON and YAML (directives, section markers, `/* @__PURE__ */`, JSDoc and the versions of pinned actions do not count); whether it names a trap, the review. In `projects/`, `tools/lint/check-text.ts` rejects any other comment, in TypeScript, templates and styles.
 
 ### 2b. JSDoc of the public API
 
@@ -144,7 +146,24 @@ Checked by: `tools/lint/check-text.ts`; in the code of the libraries, any charac
 
 ### 5. Class sections
 
-Members are grouped under `//` markers, in this order, skipping the empty ones: `// INJECTORS`, `// DATA BINDING` (inputs and outputs), `// CONTROL VARIABLES`, `// LIFECYCLE HOOKS`, `// ACTIONS`, `// HANDLERS`, `// GETTERS & SETTERS`, `// VALIDATIONS`, `// AUXILIARY FUNCTIONS`. No blank line between the members of a section; one blank line between sections.
+Members are grouped under `//` markers, in this order, skipping the empty ones:
+
+| Marker                   | Holds                                                                                                                                                                                     |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `// INJECTORS`           | `inject()`                                                                                                                                                                                |
+| `// EVENT BINDING`       | `output()`                                                                                                                                                                                |
+| `// DATA BINDING`        | `input()` and `model()`                                                                                                                                                                   |
+| `// LISTENERS`           | references that the class keeps to clean up later what it creates itself: observers, listeners and timers (not one created and cleaned up in the same method with `DestroyRef.onDestroy`) |
+| `// CONTROL VARIABLES`   | fixed values and `signal()`                                                                                                                                                               |
+| `// DERIVED STATE`       | `computed()`, `linkedSignal()`, `toSignal()`, `viewChild()`, `viewChildren()`, `contentChild()` and `contentChildren()`                                                                   |
+| `// LIFECYCLE HOOKS`     | `effect()` and the Angular lifecycle hooks                                                                                                                                                |
+| `// ACTIONS`             | methods that do something: load, save, open...                                                                                                                                            |
+| `// HANDLERS`            | handlers of the template (`onSave`)                                                                                                                                                       |
+| `// GETTERS & SETTERS`   | accessors                                                                                                                                                                                 |
+| `// VALIDATIONS`         | checks of values                                                                                                                                                                          |
+| `// AUXILIARY FUNCTIONS` | the rest of the internal methods                                                                                                                                                          |
+
+No blank line between the members of a section; one blank line between sections. A service that only calls a server and returns the Observable, with no state of its own, has no markers. When a template uses signals of a service, the component exposes them under `// DERIVED STATE` and keeps the service `private`.
 
 ```ts
 // Yes
@@ -152,8 +171,6 @@ Members are grouped under `//` markers, in this order, skipping the empty ones: 
 remove(key: string): void {}
 clear(): void {}
 ```
-
-`computed()` and `linkedSignal()` go in `// CONTROL VARIABLES`; `effect()` goes in `// LIFECYCLE HOOKS`.
 
 An Angular lifecycle hook (`ngOnInit`, `ngOnChanges`, `ngOnDestroy`...) runs no code of its own: it only calls methods of the class, and each method goes in the section that fits what it does.
 
@@ -174,7 +191,7 @@ private loadItems(): void {
 
 Never `/** ACTIONS */`: a `/** */` comment becomes the documentation of the next member in the published `.d.ts`.
 
-Checked by: `tools/lint/check-text.ts` rejects `/** UPPERCASE */`; ESLint `no-restricted-syntax` rejects any statement of a lifecycle hook that is not a `this.method()` call. Order, the section of each method and blank lines: review.
+Checked by: `tools/lint/check-text.ts` rejects `/** UPPERCASE */` and, in a class with markers, a marker that is not in the table, a marker out of order or repeated, and a member whose initializer or name belongs to another section (`inject()`, `output()`, `input()`, `model()`, `signal()`, the calls of `// DERIVED STATE`, `effect()` and the lifecycle hooks); ESLint `no-restricted-syntax` rejects any statement of a lifecycle hook that is not a `this.method()` call; ESLint `@angular-eslint/inject-at-top` keeps `inject()` above the other members in `projects/`. Review: the section of the other methods, `// LISTENERS`, blank lines, the services without markers and the signals of a service used by a template.
 
 ### 6. Explicit types
 
@@ -229,7 +246,18 @@ function findItem(id: string): Item | undefined {
 }
 ```
 
-Checked by: ESLint `@typescript-eslint/typedef`, `explicit-function-return-type`, `array-type`, `consistent-generic-constructors` and `consistent-type-definitions`; `no-restricted-syntax` rejects `undefined` written as a value (outside a comparison) and in the return type of a function, a method or a function type; in `constants/`, `no-restricted-syntax` accepts a constant without a type only when it ends in `as const`.
+More than two booleans in the parameters of internal code become an object with an interface; the public signatures of the libraries follow their design. Internal code reads the first item of an array with `.at(0) ?? null`, not `[0]`; the arrays that come from an app are still read by descriptor.
+
+```ts
+// Yes
+function createProbe(options: ProbeOptions): Probe {}
+const first: Item | null = items.at(0) ?? null;
+
+// No
+function createProbe(isQuiet: boolean, hasColor: boolean, canRetry: boolean): Probe {}
+```
+
+Checked by: ESLint `no-restricted-syntax` rejects a third boolean parameter in `tools/` and in the internal code of the libraries; `.at(0)`, the review. ESLint `@typescript-eslint/typedef`, `explicit-function-return-type`, `array-type`, `consistent-generic-constructors` and `consistent-type-definitions`; `no-restricted-syntax` rejects `undefined` written as a value (outside a comparison) and in the return type of a function, a method or a function type; in `constants/`, `no-restricted-syntax` accepts a constant without a type only when it ends in `as const`.
 
 ### 7. Names
 
@@ -524,6 +552,8 @@ function splitAlphabet(text: string): Array<string> {}
 export function createRandomCode(length: number, options?: { readonly alphabet?: string }): string {}
 ```
 
+Nothing is written just in case: inside the code, what the code produces is trusted as it is. In a library, everything that comes in through the public API is outside the control of the code, and the defenses and their tests go there; what the public API offers is fixed by its design.
+
 Private members use the TypeScript `private` modifier, not `#`.
 
 ```ts
@@ -562,7 +592,7 @@ export class FoundryPanelComponent {
   // INJECTORS
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
 
-  // DATA BINDING
+  // EVENT BINDING
   readonly closed: OutputEmitterRef<void> = output();
 
   // CONTROL VARIABLES
@@ -591,11 +621,12 @@ Data and subscriptions:
 - A service does not call `subscribe()`: it returns the Observable, or exposes its state with `toSignal()`. The session of Core is an exception (see Exceptions).
 - No `async` pipe in the templates.
 - What is not an Observable (a DOM listener, a timer) is cleaned up with `this.destroyRef.onDestroy(...)`.
+- A `computed()` with a real calculation (operations, branches or formatting) calls a pure function of `functions/` that receives the values, not the signals; one that only combines signals in one expression stays in the `computed()`.
 - The errors of an Observable are handled with `catchError` inside `pipe()`, not with an error callback in `subscribe()`.
 
 ```ts
 // Yes
-// CONTROL VARIABLES
+// DERIVED STATE
 protected readonly items: Signal<Array<Item>> = toSignal(this.itemsSE.load(), { initialValue: [] });
 
 // HANDLERS
@@ -617,6 +648,8 @@ Templates and styles:
 - Short expressions are fine in the template (`count.set(count() + 1)`).
 - Dynamic classes and styles are bound with `[class.name]` and `[style.property]`, or with the object form (`[class]="{ isOpen: isOpen() }"`). Never `ngClass` or `ngStyle`.
 - CSS classes: the class of the element plus state classes, all in camelCase (`.option.isSelected`). The public classes of the global style sheets of UI are an exception (see Exceptions).
+- Inside a component, an element with a class that groups others takes the suffix `Wrapper` (`optionsWrapper`), except for typography and state classes. The class of the host is the name of the component, without `Wrapper`, unless the design fixes a public class.
+- A layout adjustment of one component can stay in its style sheet; what an app may want to customize (color, spacing, radius, typography) always goes in a `--foundry-...` token.
 
 ```html
 <!-- Yes -->
@@ -626,7 +659,7 @@ Templates and styles:
 <li class="option" [ngClass]="{ 'option--selected': isSelected(item) }" *ngIf="items$ | async">{{ item.label }}</li>
 ```
 
-Checked by: ESLint in `projects/`: `@angular-eslint/prefer-inject`, `no-output-on-prefix`, `prefer-host-metadata-property`, `component-max-inline-declarations` (no inline template or styles), `consistent-component-styles` (`styleUrl`), `template/prefer-control-flow`, and `no-restricted-syntax` (`@Input()`, `@Output()` and `outputFromObservable()`; `subscribe()` in a `.service.ts`; `takeUntil()` and `takeUntilDestroyed()` without the `DestroyRef`; an error callback in `subscribe()`). `tools/lint/check-text.ts`: a class with `@Component`, `@Directive`, `@Injectable` or `@Pipe` in a file without its suffix (in the whole repository); `ngClass`, `ngStyle` and the `async` pipe in the templates of `projects/`; CSS classes that are not camelCase in templates (`class="..."` and `[class.name]`) and in the style sheets of the components. Review: the `// INJECTORS` and `// HANDLERS` sections, `protected` for what only the template uses, the `on` prefix of the handlers, the subscription inside a named method, `takeUntilDestroyed` when the Observable does not complete, `DestroyRef.onDestroy` for what is not an Observable, the element class plus state classes, and the keys of `[class]="{ ... }"`.
+Checked by: ESLint in `projects/`: `@angular-eslint/prefer-inject`, `no-output-on-prefix`, `prefer-host-metadata-property`, `component-max-inline-declarations` (no inline template or styles), `consistent-component-styles` (`styleUrl`), `template/prefer-control-flow`, `template/no-multi-token-class-key` (one class name per key of `[class]="{ ... }"`), and `no-restricted-syntax` (`@Input()`, `@Output()` and `outputFromObservable()`; a `computed()` whose callback has a block body; `subscribe()` in a `.service.ts`; `takeUntil()` and `takeUntilDestroyed()` without the `DestroyRef`; an error callback in `subscribe()`). `tools/lint/check-text.ts`: a class with `@Component`, `@Directive`, `@Injectable` or `@Pipe` in a file without its suffix (in the whole repository); `ngClass`, `ngStyle` and the `async` pipe in the templates of `projects/`; CSS classes that are not camelCase in templates (`class="..."` and `[class.name]`) and in the style sheets of the components. Review: the `// INJECTORS` and `// HANDLERS` sections, `protected` for what only the template uses, the `on` prefix of the handlers, the subscription inside a named method, `takeUntilDestroyed` when the Observable does not complete, `DestroyRef.onDestroy` for what is not an Observable, the element class plus state classes, the `Wrapper` suffix, the class of the host, tokens for what an app may customize, and a one-line `computed()` that still calculates.
 
 ### 17. Options of the library functions
 
