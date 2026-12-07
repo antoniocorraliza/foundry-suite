@@ -227,6 +227,7 @@ const PARAMETER_KINDS = [
   ['Identifier', ''],
   ['AssignmentPattern', 'left.'],
   ['TSParameterProperty', 'parameter.'],
+  ['TSParameterProperty', 'parameter.left.'],
 ];
 const BOOLEAN_PARAMETER = `:matches(${PARAMETER_KINDS.flatMap(([kind, prefix]) => BOOLEAN_TYPE_PATHS.map((path) => `${kind}[${prefix}${path}='TSBooleanKeyword']`)).join(', ')})`;
 const THIRD_BOOLEAN_PARAMETER = `:matches(:function, TSMethodSignature, TSDeclareFunction, TSFunctionType) > ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER} ~ ${BOOLEAN_PARAMETER}`;
