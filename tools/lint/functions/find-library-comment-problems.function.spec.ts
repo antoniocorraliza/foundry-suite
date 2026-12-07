@@ -49,6 +49,10 @@ describe('findLibraryCommentProblems', () => {
     expect(findProblemLines(source)).toEqual(['a.ts:1', 'a.ts:2', 'a.ts:4', 'a.ts:6']);
   });
 
+  it('reports an empty block comment, which only looks like a JSDoc', () => {
+    expect(findProblemLines(['/**/', 'export const LIMIT: number = 1;'].join('\n'))).toEqual(['a.ts:1']);
+  });
+
   it('ignores comment-like text inside strings and templates', () => {
     expect(findProblemLines("const url: string = 'https://example.com'; const text: string = `/* not a comment */`;")).toEqual([]);
   });
