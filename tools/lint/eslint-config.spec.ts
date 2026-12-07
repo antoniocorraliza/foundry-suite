@@ -696,9 +696,40 @@ describe('function names', () => {
     expect(await findRuleLines(code, 'tools/probe/probe.ts', ruleId)).toEqual([]);
   });
 
+  it.each<string>(['notify', 'confirm'])('accepts %s as the verb of a method of a port of Core', async (verb) => {
+    const code: string = ['/**', ' * Port of the probe.', ' */', 'export interface FoundryProbePort {', `  ${verb}(): void;`, '}', ''].join(
+      '\n',
+    );
+    expect(
+      await findRuleLines(code, 'projects/antoniocorraliza/foundry-core/src/interfaces/foundry-probe-port.interface.ts', ruleId),
+    ).toEqual([]);
+  });
+
   it('checks the functions of the tests too', async () => {
     const code: string = ['function tarballOf(): string {', "  return '';", '}', 'tarballOf();', ''].join('\n');
     expect(await findRuleLines(code, 'tools/probe/probe.spec.ts', ruleId)).toEqual([1]);
+  });
+});
+
+describe('port types', () => {
+  const code: string = [
+    "import type { InputSignalWithTransform } from '@angular/core';",
+    '/**',
+    ' * Value that the probe input accepts.',
+    ' */',
+    'export type FoundryProbeValueOf<C> = C extends InputSignalWithTransform<infer _Read, infer Value> ? Value : never;',
+    '',
+  ].join('\n');
+  const ruleId: string = '@typescript-eslint/no-unused-vars';
+
+  it('lets a port type in a contract folder leave the read type of an input unused', async () => {
+    const filePath: string = 'projects/antoniocorraliza/foundry-core/src/contract/types/foundry-probe-value-of.type.ts';
+    expect(await findRuleLines(code, filePath, ruleId)).toEqual([]);
+  });
+
+  it('still reports an unused inferred type outside the contract folders', async () => {
+    const filePath: string = 'projects/antoniocorraliza/foundry-core/src/types/foundry-probe-value-of.type.ts';
+    expect(await findRuleLines(code, filePath, ruleId)).toEqual([5]);
   });
 });
 

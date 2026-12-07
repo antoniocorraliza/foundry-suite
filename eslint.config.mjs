@@ -69,6 +69,7 @@ const FUNCTION_VERBS = [
   'collect',
   'compare',
   'compile',
+  'confirm',
   'convert',
   'copy',
   'create',
@@ -100,6 +101,7 @@ const FUNCTION_VERBS = [
   'measure',
   'move',
   'normalize',
+  'notify',
   'omit',
   'on',
   'open',
@@ -466,6 +468,11 @@ export default defineConfig([
       '@angular-eslint/component-max-inline-declarations': ['error', { template: 0, styles: 0, animations: 0 }],
       '@angular-eslint/consistent-component-styles': ['error', 'string'],
     },
+  },
+  {
+    files: ['projects/**/src/contract/**/*.ts'],
+    // The port types read an input with `infer _Read, infer Value` and only use Value
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^_Read$' }] },
   },
   {
     files: ['projects/**/errors/**/*.ts'],
