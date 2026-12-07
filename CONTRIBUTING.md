@@ -136,7 +136,7 @@ The code of the libraries (`projects/`, spec files aside) only takes ASCII chara
 
 ```yaml
 # Yes
-name: Unit - Angular 21 - Node 22
+name: Unit - Node 24 - browsers
 ```
 
 Checked by: `tools/lint/check-text.ts`; in the code of the libraries, any character that is not plain ASCII.

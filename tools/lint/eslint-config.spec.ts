@@ -1,15 +1,11 @@
-import type { ESLint } from 'eslint';
+import { ESLint } from 'eslint';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-// The Angular 22 install of CI has no ESLint: the lint, and this configuration, only run with Angular 21.
-const IS_ESLINT_MISSING: boolean = process.env['FOUNDRY_EXPECTED_ANGULAR_MAJOR'] === '22';
 let eslint: ESLint;
 
 // Loading the configuration and its plugins takes seconds on a busy machine: it happens here, not in the first test.
 beforeAll(async () => {
-  if (IS_ESLINT_MISSING) return;
-  const { ESLint: ESLintClass } = await import('eslint');
-  eslint = new ESLintClass();
+  eslint = new ESLint();
   await eslint.lintText('', { filePath: 'projects/antoniocorraliza/foundry-utils/src/public-api.ts' });
 }, 60_000);
 
@@ -18,7 +14,7 @@ async function findMissingJsdocLines(code: string, filePath: string): Promise<Ar
   return (result?.messages ?? []).filter((message) => message.ruleId === 'jsdoc/require-jsdoc').map((message) => message.line);
 }
 
-describe.skipIf(IS_ESLINT_MISSING)('jsdoc on the name of error classes', () => {
+describe('jsdoc on the name of error classes', () => {
   const errorClass: string = [
     '/**',
     ' * Reports a failure inside Utils.',
@@ -69,7 +65,7 @@ async function findLifecycleHookLines(code: string): Promise<Array<number>> {
     .map((message) => message.line);
 }
 
-describe.skipIf(IS_ESLINT_MISSING)('pure annotations', () => {
+describe('pure annotations', () => {
   it('accepts a pure annotation and still rejects a JSDoc tag in a block with one asterisk', async () => {
     const code: string = [
       '/** Options for the probe. */',
@@ -88,7 +84,7 @@ describe.skipIf(IS_ESLINT_MISSING)('pure annotations', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('code in lifecycle hooks', () => {
+describe('code in lifecycle hooks', () => {
   it('accepts hooks that only call methods of the class', async () => {
     const code: string = [
       'export class ProbeComponent {',
@@ -137,7 +133,7 @@ async function findRuleLines(code: string, filePath: string, ruleId: string): Pr
   return (result?.messages ?? []).filter((message) => message.ruleId === ruleId).map((message) => message.line);
 }
 
-describe.skipIf(IS_ESLINT_MISSING)('top-level functions', () => {
+describe('top-level functions', () => {
   const message: string = 'Top-level functions are declared with';
 
   it('accepts function declarations, inner arrow functions and typed functional interceptors', async () => {
@@ -166,7 +162,7 @@ describe.skipIf(IS_ESLINT_MISSING)('top-level functions', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('interfaces and types', () => {
+describe('interfaces and types', () => {
   it('accepts a union and a computed type', async () => {
     const code: string = [
       "import type { Circle } from '../interfaces/circle.interface.ts';",
@@ -184,7 +180,7 @@ describe.skipIf(IS_ESLINT_MISSING)('interfaces and types', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('private members', () => {
+describe('private members', () => {
   const message: string = 'Private members use the TypeScript';
 
   it('accepts the private modifier', async () => {
@@ -206,7 +202,7 @@ describe.skipIf(IS_ESLINT_MISSING)('private members', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('names of booleans', () => {
+describe('names of booleans', () => {
   const message: string = 'Booleans start with is, has or can';
 
   it('accepts booleans that start with is, has or can', async () => {
@@ -264,7 +260,7 @@ describe.skipIf(IS_ESLINT_MISSING)('names of booleans', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('names of observables', () => {
+describe('names of observables', () => {
   it('accepts observables that end in Observable', async () => {
     const code: string = [
       'export function changes(sourceObservable: Observable<string>): Observable<string> {',
@@ -300,7 +296,7 @@ describe.skipIf(IS_ESLINT_MISSING)('names of observables', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('loops over lists', () => {
+describe('loops over lists', () => {
   const message: string = 'Lists are walked with array methods';
 
   it('accepts a for loop with an index', async () => {
@@ -348,7 +344,7 @@ describe.skipIf(IS_ESLINT_MISSING)('loops over lists', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('null for missing values', () => {
+describe('null for missing values', () => {
   const message: string = 'Internal code uses null';
 
   it('accepts null, and undefined that comes from the language and is only compared', async () => {
@@ -417,7 +413,7 @@ async function findAngularLines(code: string, filePath: string): Promise<Array<s
     .map((message) => `${message.line} ${message.ruleId === 'no-restricted-syntax' ? message.message.split(' ')[0] : message.ruleId}`);
 }
 
-describe.skipIf(IS_ESLINT_MISSING)('angular in the libraries', () => {
+describe('angular in the libraries', () => {
   const componentPath: string = 'projects/antoniocorraliza/foundry-ui/panel/src/components/foundry-panel/foundry-panel.component.ts';
   const servicePath: string = 'projects/antoniocorraliza/foundry-ui/panel/src/services/foundry-panel.service.ts';
 
@@ -552,7 +548,7 @@ describe.skipIf(IS_ESLINT_MISSING)('angular in the libraries', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('subjects', () => {
+describe('subjects', () => {
   it('accepts a private subject that ends in Subject, exposed with asObservable()', async () => {
     const code: string = [
       'export class ItemStore {',
@@ -578,7 +574,7 @@ describe.skipIf(IS_ESLINT_MISSING)('subjects', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('protected members of the libraries', () => {
+describe('protected members of the libraries', () => {
   it('asks for named object types like private members', async () => {
     const code: string = [
       'export class FoundryPanelComponent {',
@@ -592,7 +588,7 @@ describe.skipIf(IS_ESLINT_MISSING)('protected members of the libraries', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('function names', () => {
+describe('function names', () => {
   const message: string = 'Functions start with a verb';
   const ruleId: string = '@typescript-eslint/naming-convention';
 
@@ -706,7 +702,7 @@ describe.skipIf(IS_ESLINT_MISSING)('function names', () => {
   });
 });
 
-describe.skipIf(IS_ESLINT_MISSING)('options of the library functions', () => {
+describe('options of the library functions', () => {
   const message: string = 'Options are read with the readers of the root';
   const libraryFile: string = 'projects/antoniocorraliza/foundry-utils/date/src/functions/probe.function.ts';
 
