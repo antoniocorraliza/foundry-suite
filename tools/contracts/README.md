@@ -1,6 +1,6 @@
 # Port types: the copy in UI and the contract tests
 
-Core defines the ports that UI implements: `FoundryUserNotifier`, `FoundryDialogPresenter` and the types they use. UI never imports Core, so each entry of UI that implements a port keeps a copy of its types. TypeScript only treats two conditional types from different packages as the same when the text after each `extends` is identical, so the copy is byte for byte.
+Core defines the ports that UI implements, `FoundryUserNotifier` and `FoundryDialogPresenter`, in `src/interfaces/`. UI never imports Core, so each entry of UI that implements a port keeps a copy of the types that the port uses. TypeScript only treats two conditional types from different packages as the same when the text after each `extends` is identical, so the copy is byte for byte.
 
 | Where                                                        | What                                                                                     |
 | :----------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
